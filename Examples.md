@@ -2,6 +2,13 @@
 
 These examples are starting points. Replace entity ids and paths with your own Home Assistant setup.
 
+## Screenshot Gallery
+
+<p>
+  <img src="https://raw.githubusercontent.com/andyblac/Orbit-Cards/Dev/images/Area-Card.png" alt="Orbit Area Card" width="270">
+  <img src="https://raw.githubusercontent.com/andyblac/Orbit-Cards/Dev/images/Status-Action-Cards.png" alt="Orbit Status and Action Cards" width="390">
+</p>
+
 ## Area Card: Simple Room Navigation
 
 ```yaml
@@ -168,4 +175,3 @@ tap_action:
       - type: tile
         entity: light.kitchen
 ```
-

@@ -4,6 +4,13 @@ Welcome to the Orbit Cards wiki.
 
 Orbit Cards is a collection of modern Home Assistant dashboard cards with a shared visual style, visual editors, dynamic colours, custom icons, actions, popups, and compact grouped layouts.
 
+## Screenshots
+
+<p>
+  <img src="https://raw.githubusercontent.com/andyblac/Orbit-Cards/Dev/images/Area-Card.png" alt="Orbit Area Card" width="270">
+  <img src="https://raw.githubusercontent.com/andyblac/Orbit-Cards/Dev/images/Status-Action-Cards.png" alt="Orbit Status and Action Cards" width="390">
+</p>
+
 ## Cards
 
 | Card | Type | Best for |
@@ -21,6 +28,7 @@ Orbit Cards is a collection of modern Home Assistant dashboard cards with a shar
 - [[Action Card]]
 - [[Visual Editor]]
 - [[Examples]]
+- [[Screenshots]]
 - [[Migration Guide]]
 - [[Troubleshooting]]
 
@@ -52,4 +60,3 @@ type: custom:orbit-area-card
 ```
 
 Existing configs using `custom:orbit-room-card` remain supported through a legacy alias and editor migration helpers.
-

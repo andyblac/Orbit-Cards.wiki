@@ -2,6 +2,10 @@
 
 Status Card shows entity state in a visual summary card.
 
+<p>
+  <img src="https://raw.githubusercontent.com/andyblac/Orbit-Cards/Dev/images/Status-Action-Cards.png" alt="Orbit Status Card examples" width="520">
+</p>
+
 ```yaml
 type: custom:orbit-status-card
 ```
@@ -234,4 +238,3 @@ The Status Card editor includes quick filters for main entity pickers:
 - Sensors
 
 `All` keeps the picker unrestricted.
-

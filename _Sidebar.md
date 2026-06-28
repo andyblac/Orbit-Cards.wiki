@@ -8,6 +8,6 @@
 - [[Action Card]]
 - [[Visual Editor]]
 - [[Examples]]
+- [[Screenshots]]
 - [[Migration Guide]]
 - [[Troubleshooting]]
-

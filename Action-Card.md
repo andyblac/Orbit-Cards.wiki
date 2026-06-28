@@ -2,6 +2,10 @@
 
 Action Card is a compact square card for activating scenes, scripts, automations, buttons, input buttons, input booleans, cameras, and other action-like entities.
 
+<p>
+  <img src="https://raw.githubusercontent.com/andyblac/Orbit-Cards/Dev/images/Status-Action-Cards.png" alt="Orbit Action Card examples" width="520">
+</p>
+
 ```yaml
 type: custom:orbit-action-card
 ```
@@ -140,4 +144,3 @@ The Action Card editor includes quick filters inside the entity picker:
 - Scripts
 
 `All` keeps the picker unrestricted.
-

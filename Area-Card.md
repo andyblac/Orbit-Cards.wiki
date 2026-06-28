@@ -2,6 +2,10 @@
 
 Area Card is an area-focused dashboard card. It shows a large area icon, an area/card name, status text, optional side buttons, optional curved buttons, and optional standalone action button.
 
+<p>
+  <img src="https://raw.githubusercontent.com/andyblac/Orbit-Cards/Dev/images/Area-Card.png" alt="Orbit Area Card example" width="320">
+</p>
+
 ```yaml
 type: custom:orbit-area-card
 ```
@@ -383,4 +387,3 @@ Action button:
 - Scripts
 
 `All` keeps the picker unrestricted.
-
