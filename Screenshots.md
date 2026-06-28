@@ -20,25 +20,17 @@ This image shows compact Status and Action card layouts, including grouped icon/
 
 ## Action Card Grouped
 
-<p>
-  <img src="images/action-card-grouped-light.png" alt="Orbit Action Card grouped layout in light theme" width="560">
-</p>
-
-<p>
-  <img src="images/action-card-grouped-dark.png" alt="Orbit Action Card grouped layout in dark theme" width="560">
-</p>
+| Light theme | Dark theme |
+| --- | --- |
+| <img src="images/action-card-grouped-light.png" alt="Orbit Action Card grouped layout in light theme" width="360"> | <img src="images/action-card-grouped-dark.png" alt="Orbit Action Card grouped layout in dark theme" width="360"> |
 
 These screenshots show grouped Action Card layouts in light and dark themes.
 
 ## Status Card Modes
 
-<p>
-  <img src="images/status-card-modes-light.png" alt="Orbit Status Card modes in light theme" width="560">
-</p>
-
-<p>
-  <img src="images/status-card-modes-dark.png" alt="Orbit Status Card modes in dark theme" width="560">
-</p>
+| Light theme | Dark theme |
+| --- | --- |
+| <img src="images/status-card-modes-light.png" alt="Orbit Status Card modes in light theme" width="360"> | <img src="images/status-card-modes-dark.png" alt="Orbit Status Card modes in dark theme" width="360"> |
 
 These screenshots show Person, Standard, single Icon only, and grouped Icon only Status Card layouts in both light and dark themes.
 

@@ -2,13 +2,9 @@
 
 Status Card shows entity state in a visual summary card.
 
-<p>
-  <img src="images/status-card-modes-light.png" alt="Orbit Status Card modes in light theme" width="520">
-</p>
-
-<p>
-  <img src="images/status-card-modes-dark.png" alt="Orbit Status Card modes in dark theme" width="520">
-</p>
+| Light theme | Dark theme |
+| --- | --- |
+| <img src="images/status-card-modes-light.png" alt="Orbit Status Card modes in light theme" width="360"> | <img src="images/status-card-modes-dark.png" alt="Orbit Status Card modes in dark theme" width="360"> |
 
 ```yaml
 type: custom:orbit-status-card
