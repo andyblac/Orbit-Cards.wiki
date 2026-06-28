@@ -18,6 +18,18 @@ The Area Card shows an area-focused layout with an area name, status row, large 
 
 This image shows compact Status and Action card layouts, including grouped icon/action cards.
 
+## Action Card Grouped
+
+<p>
+  <img src="images/action-card-grouped-light.png" alt="Orbit Action Card grouped layout in light theme" width="560">
+</p>
+
+<p>
+  <img src="images/action-card-grouped-dark.png" alt="Orbit Action Card grouped layout in dark theme" width="560">
+</p>
+
+These screenshots show grouped Action Card layouts in light and dark themes.
+
 ## Status Card Modes
 
 <p>
@@ -36,6 +48,5 @@ Useful extra captures for the wiki:
 
 - Area Card visual editor, Card tab.
 - Area Card visual editor, Interactions section.
-- Action Card grouped mode.
 - Color / Theme picker.
 - Icon picker Files tab.

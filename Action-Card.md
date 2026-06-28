@@ -3,7 +3,11 @@
 Action Card is a compact square card for activating scenes, scripts, automations, buttons, input buttons, input booleans, cameras, and other action-like entities.
 
 <p>
-  <img src="https://raw.githubusercontent.com/andyblac/Orbit-Cards/Dev/images/Status-Action-Cards.png" alt="Orbit Action Card examples" width="520">
+  <img src="images/action-card-grouped-light.png" alt="Orbit Action Card grouped layout in light theme" width="520">
+</p>
+
+<p>
+  <img src="images/action-card-grouped-dark.png" alt="Orbit Action Card grouped layout in dark theme" width="520">
 </p>
 
 ```yaml
