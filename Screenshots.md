@@ -18,16 +18,24 @@ The Area Card shows an area-focused layout with an area name, status row, large 
 
 This image shows compact Status and Action card layouts, including grouped icon/action cards.
 
+## Status Card Modes
+
+<p>
+  <img src="images/status-card-modes-light.png" alt="Orbit Status Card modes in light theme" width="560">
+</p>
+
+<p>
+  <img src="images/status-card-modes-dark.png" alt="Orbit Status Card modes in dark theme" width="560">
+</p>
+
+These screenshots show Person, Standard, single Icon only, and grouped Icon only Status Card layouts in both light and dark themes.
+
 ## Suggested Future Screenshots
 
 Useful extra captures for the wiki:
 
 - Area Card visual editor, Card tab.
 - Area Card visual editor, Interactions section.
-- Status Card standard mode.
-- Status Card icon-only grouped mode.
-- Status Card person mode.
 - Action Card grouped mode.
 - Color / Theme picker.
 - Icon picker Files tab.
-
