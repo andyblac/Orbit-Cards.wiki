@@ -18,6 +18,7 @@ Orbit Cards is a collection of modern Home Assistant dashboard cards with a shar
 | Area Card | `custom:orbit-area-card` | Area overview cards with status text, main entity, area navigation, side buttons, curved buttons, and a standalone action button. |
 | Status Card | `custom:orbit-status-card` | State summary cards, person cards, and compact icon-only status groups. |
 | Action Card | `custom:orbit-action-card` | Compact scene, script, automation, button, camera, and shortcut controls. |
+| Deck Card | `custom:orbit-deck-card` | Group any Lovelace cards into a shared wrapped layout or switch between them with tabs. |
 
 ## Start Here
 
@@ -26,6 +27,7 @@ Orbit Cards is a collection of modern Home Assistant dashboard cards with a shar
 - [[Area Card]]
 - [[Status Card]]
 - [[Action Card]]
+- [[Deck Card]]
 - [[Visual Editor]]
 - [[Examples]]
 - [[Screenshots]]

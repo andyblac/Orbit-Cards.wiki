@@ -157,6 +157,60 @@ entities:
     main_entity_icon: mdi:router-wireless-settings
 ```
 
+## Deck Card: Wrapped Cards
+
+Use Deck Card when you want several normal Lovelace cards to behave like one grouped layout.
+
+```yaml
+type: custom:orbit-deck-card
+layout: wrap
+items_per_row: 4
+separate_cards: false
+decks:
+  - attributes: {}
+    card:
+      type: tile
+      entity: light.kitchen_lights
+      vertical: true
+  - attributes: {}
+    card:
+      type: tile
+      entity: light.office_lights
+      vertical: true
+  - attributes: {}
+    card:
+      type: tile
+      entity: light.wetroom_lights
+      vertical: true
+```
+
+## Deck Card: Tabs
+
+Tabs let you keep several cards in the same dashboard position and switch between them.
+
+```yaml
+type: custom:orbit-deck-card
+layout: tabs
+tab_width_mode: dynamic
+decks:
+  - attributes:
+      icon: mdi:home
+      name: Home
+      default: true
+    card:
+      type: entities
+      entities:
+        - light.lounge
+        - light.kitchen
+  - attributes:
+      icon: mdi:flash
+      name: Energy
+    card:
+      type: history-graph
+      entities:
+        - sensor.main_import_power
+```
+
 ## Browser Mod Popup
 
 ```yaml

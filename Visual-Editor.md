@@ -19,6 +19,7 @@ The editors support:
 - Name picker for Area and Status names
 - Composed names using area, entity, device, floor, and custom text
 - Native mode selector for Status Card
+- Native child-card editor support for Deck Card
 - Filtered entity pickers
 - Segmented controls for slots/items
 - Add/remove/reorder controls for grouped items
@@ -46,6 +47,8 @@ Choosing `Nothing` intentionally disables that interaction.
 
 Popup actions remain an advanced YAML-only feature.
 
+Deck Card interactions are per deck item. If no Deck Card action is configured, the child card keeps its own default action behaviour.
+
 ## Name Picker
 
 Area and Status cards use a name picker with:
@@ -71,6 +74,8 @@ After selecting a colour, the field shows a preview circle and the selected valu
 Theme colours detected from the active Home Assistant theme are marked with `T`.
 
 Built-in fallback colours are marked with `S`.
+
+Deck Card uses the same colour controls for tab text, active tab colour, and tab background colour.
 
 ## Icon Picker
 
@@ -99,3 +104,13 @@ Examples:
 
 `All` always means unrestricted.
 
+## Deck Card Editor
+
+Deck Card has two editor tabs:
+
+- `Setup` controls the layout, wrap settings, tab width mode, tab font size, and tab colours.
+- `Card` controls the selected deck item, including tab icon, tab name, default tab, child card, item style, and interactions.
+
+The deck item toolbar can add, duplicate, delete, and reorder items. The live preview follows the selected item while editing.
+
+When a child card exposes a Home Assistant visual editor, Deck Card shows that editor inside the Card section. If the child card does not expose one, Home Assistant shows the YAML editor for that child card.

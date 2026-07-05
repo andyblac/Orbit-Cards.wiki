@@ -34,6 +34,15 @@ These screenshots show grouped Action Card layouts in light and dark themes.
 
 These screenshots show Person, Standard, single Icon only, and grouped Icon only Status Card layouts in both light and dark themes.
 
+## Deck Card
+
+Screenshots to add:
+
+- Deck Card in Wrap layout.
+- Deck Card in Tabs layout.
+- Deck Card visual editor, Setup tab.
+- Deck Card visual editor, Card tab.
+
 ## Suggested Future Screenshots
 
 Useful extra captures for the wiki:

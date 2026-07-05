@@ -56,6 +56,6 @@ Orbit Cards appear in Home Assistant's card picker:
 - Orbit Area Card
 - Orbit Status Card
 - Orbit Action Card
+- Orbit Deck Card
 
 Home Assistant 2026.6 and newer can also suggest Orbit Cards from selected entities.
-

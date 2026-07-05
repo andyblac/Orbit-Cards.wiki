@@ -6,6 +6,7 @@
 - [[Area Card]]
 - [[Status Card]]
 - [[Action Card]]
+- [[Deck Card]]
 - [[Visual Editor]]
 - [[Examples]]
 - [[Screenshots]]
