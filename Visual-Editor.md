@@ -75,7 +75,7 @@ Theme colours detected from the active Home Assistant theme are marked with `T`.
 
 Built-in fallback colours are marked with `S`.
 
-Deck Card uses the same colour controls for tab text, active tab colour, and tab background colour.
+Deck Card uses the same colour controls for inactive, active, and background colours.
 
 ## Icon Picker
 

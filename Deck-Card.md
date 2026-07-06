@@ -68,7 +68,6 @@ decks:
 ```yaml
 type: custom:orbit-deck-card
 layout: tabs
-tab_width_mode: dynamic
 tab_font_size: 18px
 decks:
   - attributes:
@@ -94,22 +93,22 @@ Tabs layout uses:
 1. `attributes.name` as the tab label.
 2. `attributes.icon` as the tab icon.
 3. `attributes.default` to choose the tab selected on page load.
-4. `tab_width_mode` to control how tab widths are calculated.
+4. `tab_width_mode` to control how tab widths are calculated. The default is `equal`.
 
 ## Tab Width Modes
 
 | Mode | Behaviour |
 | --- | --- |
-| `equal` | All tabs share the available width equally. |
+| `equal` | All tabs share the available width equally. This is the default. |
 | `dynamic` | Tabs size to their content and can scroll when needed. |
-| `user` | Each tab can use its own `attributes.width`. |
+| `custom` | Each tab can use its own `attributes.width`. |
 
 Example with a custom tab width:
 
 ```yaml
 type: custom:orbit-deck-card
 layout: tabs
-tab_width_mode: user
+tab_width_mode: custom
 decks:
   - attributes:
       icon: mdi:sofa
@@ -119,6 +118,41 @@ decks:
       type: tile
       entity: light.lounge_lights
 ```
+
+## Tabbed Card Compatibility
+
+Deck Card is compatible with the same basic item shape used by [`custom:tabbed-card`](https://github.com/kinghat/tabbed-card).
+
+For a simple tabbed-card config, change:
+
+```yaml
+type: custom:tabbed-card
+tabs:
+  - attributes:
+      icon: mdi:home
+      label: Home
+    card:
+      type: entities
+      entities:
+        - light.lounge
+```
+
+to:
+
+```yaml
+type: custom:orbit-deck-card
+layout: tabs
+decks:
+  - attributes:
+      icon: mdi:home
+      label: Home
+    card:
+      type: entities
+      entities:
+        - light.lounge
+```
+
+Deck Card accepts `attributes.label` from tabbed-card configs. When the visual editor opens the card, it saves that value back as `attributes.name`.
 
 ## Deck Items
 
@@ -145,12 +179,14 @@ decks:
 | Attribute | Description |
 | --- | --- |
 | `name` | Tab label. |
+| `label` | Tab label accepted from tabbed-card configs. The editor saves it as `name`. |
 | `icon` | Tab icon. |
 | `default` | Selects this tab on page load. Only one tab should be default. |
-| `width` | Per-tab width when `tab_width_mode` is `user`. |
+| `width` | Per-tab width when `tab_width_mode` is `custom`. |
 | `tap_action` | Optional tap action override for this deck item. |
 | `hold_action` | Optional hold action override for this deck item. |
 | `double_tap_action` | Optional double tap action override for this deck item. |
+| `force_padding` | Forces Deck Card padding values to override child-card padding support. |
 | `padding_top` | Optional top padding for this child card. |
 | `padding_bottom` | Optional bottom padding for this child card. |
 | `padding_left` | Optional left padding for this child card. |
@@ -241,6 +277,7 @@ Per-item padding can be useful when a child card needs small layout correction:
 ```yaml
 decks:
   - attributes:
+      force_padding: true
       padding_top: 5px
       padding_bottom: 0px
       padding_left: 0px
@@ -258,14 +295,15 @@ decks:
 | `decks` | List of deck items. Each item contains `attributes` and `card`. |
 | `items_per_row` | Wrap layout only. Number of child cards per row. Defaults to `1`. |
 | `separate_cards` | Wrap layout only. Adds spacing and individual child card surfaces. |
-| `tab_width_mode` | Tabs layout only. `equal`, `dynamic`, or `user`. |
+| `tab_width_mode` | Tabs layout only. `equal`, `dynamic`, or `custom`. Defaults to `equal`. |
 | `tab_font_size` | Tabs layout only. CSS font size for tab labels. |
-| `tab_color` | Tabs layout only. Normal tab text/icon colour. |
-| `tab_active_color` | Tabs layout only. Active tab text/icon and underline colour. |
-| `tab_background_color` | Tabs layout only. Tab bar background colour. |
+| `tab_color` | Tabs layout only. Inactive colour. |
+| `tab_active_color` | Tabs layout only. Active colour and underline colour. |
+| `tab_background_color` | Tabs layout only. Background colour. |
 | `attributes.tap_action` | Optional per-item tap action override. |
 | `attributes.hold_action` | Optional per-item hold action override. |
 | `attributes.double_tap_action` | Optional per-item double tap action override. |
+| `attributes.force_padding` | Forces Deck Card padding to override child-card padding support. |
 | `attributes.padding_top` | Optional per-item top padding. |
 | `attributes.padding_bottom` | Optional per-item bottom padding. |
 | `attributes.padding_left` | Optional per-item left padding. |

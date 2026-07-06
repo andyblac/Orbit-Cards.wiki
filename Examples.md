@@ -191,7 +191,6 @@ Tabs let you keep several cards in the same dashboard position and switch betwee
 ```yaml
 type: custom:orbit-deck-card
 layout: tabs
-tab_width_mode: dynamic
 decks:
   - attributes:
       icon: mdi:home
