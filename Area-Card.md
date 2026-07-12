@@ -2,9 +2,16 @@
 
 Area Card is an area-focused dashboard card. It shows a large area icon, an area/card name, status text, optional side buttons, optional curved buttons, and optional standalone action button.
 
-<p>
-  <img src="https://raw.githubusercontent.com/andyblac/Orbit-Cards/master/images/Area-Card.png" alt="Orbit Area Card example" width="320">
-</p>
+<table>
+  <tr>
+    <th>Light theme</th>
+    <th>Dark theme</th>
+  </tr>
+  <tr>
+    <td valign="top"><img src="images/area-card-light.png" alt="Orbit Area Card in light theme" width="300"></td>
+    <td valign="top"><img src="images/area-card-dark.png" alt="Orbit Area Card in dark theme" width="300"></td>
+  </tr>
+</table>
 
 ```yaml
 type: custom:orbit-area-card

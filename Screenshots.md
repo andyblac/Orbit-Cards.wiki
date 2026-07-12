@@ -4,13 +4,18 @@ This page collects the current Orbit Cards screenshots used by the wiki.
 
 ## Area Card
 
-<p>
-  <img src="https://raw.githubusercontent.com/andyblac/Orbit-Cards/master/images/Area-Card.png" alt="Orbit Area Card" width="360">
-</p>
+<table>
+  <tr>
+    <th>Light theme</th>
+    <th>Dark theme</th>
+  </tr>
+  <tr>
+    <td valign="top"><img src="images/area-card-light.png" alt="Orbit Area Card in light theme" width="320"></td>
+    <td valign="top"><img src="images/area-card-dark.png" alt="Orbit Area Card in dark theme" width="320"></td>
+  </tr>
+</table>
 
 The Area Card shows an area-focused layout with an area name, status row, large area icon, side buttons, curved buttons, and optional action button.
-
-Light and dark Area Card screenshots still need to be captured.
 
 ## Action Card Grouped
 
@@ -67,8 +72,6 @@ These screenshots show Person, Standard, single Icon only, and grouped Icon only
 
 Useful extra captures for the wiki:
 
-- Area Card in light theme.
-- Area Card in dark theme.
 - Deck Card visual editor, Setup tab.
 - Deck Card visual editor, Card tab.
 - Area Card visual editor, Card tab.
