@@ -36,19 +36,45 @@ These screenshots show Person, Standard, single Icon only, and grouped Icon only
 
 ## Deck Card
 
-Deck Card screenshots still need to be captured:
+### Wrap Layout
 
-- Deck Card in Wrap layout.
-- Deck Card in Tabs layout.
-- Deck Card visual editor, Setup tab.
-- Deck Card visual editor, Card tab.
+<table>
+  <tr>
+    <th>Light theme</th>
+    <th>Dark theme</th>
+  </tr>
+  <tr>
+    <td valign="top"><img src="images/deck-card-wrap-light.png" alt="Orbit Deck Card wrap layout in light theme" width="420"></td>
+    <td valign="top"><img src="images/deck-card-wrap-dark.png" alt="Orbit Deck Card wrap layout in dark theme" width="420"></td>
+  </tr>
+</table>
 
-Suggested capture configs are available in [[Examples]] under the Deck Card sections.
+### Tabs Layout
+
+<table>
+  <tr>
+    <th>Home</th>
+    <th>Energy</th>
+    <th>Climate</th>
+  </tr>
+  <tr>
+    <td valign="top"><img src="images/deck-card-tabs-home-light.png" alt="Orbit Deck Card Home tab in light theme" width="220"></td>
+    <td valign="top"><img src="images/deck-card-tabs-energy-light.png" alt="Orbit Deck Card Energy tab in light theme" width="220"></td>
+    <td valign="top"><img src="images/deck-card-tabs-climate-light.png" alt="Orbit Deck Card Climate tab in light theme" width="170"></td>
+  </tr>
+  <tr>
+    <td valign="top"><img src="images/deck-card-tabs-home-dark.png" alt="Orbit Deck Card Home tab in dark theme" width="220"></td>
+    <td valign="top"><img src="images/deck-card-tabs-energy-dark.png" alt="Orbit Deck Card Energy tab in dark theme" width="220"></td>
+    <td valign="top"><img src="images/deck-card-tabs-climate-dark.png" alt="Orbit Deck Card Climate tab in dark theme" width="170"></td>
+  </tr>
+</table>
 
 ## Suggested Future Screenshots
 
 Useful extra captures for the wiki:
 
+- Deck Card visual editor, Setup tab.
+- Deck Card visual editor, Card tab.
 - Area Card visual editor, Card tab.
 - Area Card visual editor, Interactions section.
 - Color / Theme picker.

@@ -9,6 +9,7 @@ Orbit Cards is a collection of modern Home Assistant dashboard cards with a shar
 <p>
   <img src="https://raw.githubusercontent.com/andyblac/Orbit-Cards/master/images/Area-Card.png" alt="Orbit Area Card" width="270">
   <img src="https://raw.githubusercontent.com/andyblac/Orbit-Cards/master/images/Status-Action-Cards.png" alt="Orbit Status and Action Cards" width="390">
+  <img src="images/deck-card-wrap-light.png" alt="Orbit Deck Card wrap layout" width="390">
 </p>
 
 ## Cards

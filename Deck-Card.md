@@ -19,6 +19,17 @@ Deck Card was added in Orbit Cards v0.14.0.
 
 ## Wrap Layout
 
+<table>
+  <tr>
+    <th>Light theme</th>
+    <th>Dark theme</th>
+  </tr>
+  <tr>
+    <td valign="top"><img src="images/deck-card-wrap-light.png" alt="Orbit Deck Card wrap layout in light theme" width="420"></td>
+    <td valign="top"><img src="images/deck-card-wrap-dark.png" alt="Orbit Deck Card wrap layout in dark theme" width="420"></td>
+  </tr>
+</table>
+
 ```yaml
 type: custom:orbit-deck-card
 layout: wrap
@@ -64,6 +75,24 @@ decks:
 ```
 
 ## Tabs Layout
+
+<table>
+  <tr>
+    <th>Home</th>
+    <th>Energy</th>
+    <th>Climate</th>
+  </tr>
+  <tr>
+    <td valign="top"><img src="images/deck-card-tabs-home-light.png" alt="Orbit Deck Card Home tab in light theme" width="220"></td>
+    <td valign="top"><img src="images/deck-card-tabs-energy-light.png" alt="Orbit Deck Card Energy tab in light theme" width="220"></td>
+    <td valign="top"><img src="images/deck-card-tabs-climate-light.png" alt="Orbit Deck Card Climate tab in light theme" width="170"></td>
+  </tr>
+  <tr>
+    <td valign="top"><img src="images/deck-card-tabs-home-dark.png" alt="Orbit Deck Card Home tab in dark theme" width="220"></td>
+    <td valign="top"><img src="images/deck-card-tabs-energy-dark.png" alt="Orbit Deck Card Energy tab in dark theme" width="220"></td>
+    <td valign="top"><img src="images/deck-card-tabs-climate-dark.png" alt="Orbit Deck Card Climate tab in dark theme" width="170"></td>
+  </tr>
+</table>
 
 ```yaml
 type: custom:orbit-deck-card
