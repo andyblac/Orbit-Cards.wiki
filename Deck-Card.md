@@ -8,7 +8,7 @@ It can wrap cards into rows, or show them as tabs where one child card is visibl
 type: custom:orbit-deck-card
 ```
 
-> Deck Card is currently available on the `deck-card` branch while it is being tested.
+Deck Card was added in Orbit Cards v0.14.0.
 
 ## Layouts
 
@@ -95,6 +95,8 @@ Tabs layout uses:
 3. `attributes.default` to choose the tab selected on page load.
 4. `tab_width_mode` to control how tab widths are calculated. The default is `equal`.
 
+If more than one deck item is marked as default, the first default item wins.
+
 ## Tab Width Modes
 
 | Mode | Behaviour |
@@ -174,6 +176,8 @@ decks:
 | `attributes` | Deck item metadata used by tabs and the editor. |
 | `card` | The child Lovelace card config. |
 
+`attributes` is owned by Deck Card. `card` is passed to Home Assistant as a normal Lovelace card.
+
 ## Attributes
 
 | Attribute | Description |
@@ -215,6 +219,8 @@ decks:
 
 If the child card exposes a visual editor, Deck Card uses that editor. If not, Home Assistant falls back to YAML editing for that child card.
 
+Cards that already have their own layout controls should usually keep those controls inside the child card. Use Deck Card padding only when you need the deck item itself to add spacing around the child.
+
 ## Interactions
 
 Deck Card can override child card tap, hold, and double tap actions per deck item.
@@ -252,6 +258,13 @@ decks:
         action: toggle
 ```
 
+Priority:
+
+1. Deck Card uses the interaction configured in `attributes` when it exists.
+2. If no Deck Card interaction is configured, the child card keeps its own configured/default action.
+
+This means you can leave Deck Card interactions unset for normal child-card behaviour, then override only the specific deck items that need different tap, hold, or double tap actions.
+
 ## Styling
 
 Deck Card supports shared styling for tabs and per-item styling for child card spacing.
@@ -287,6 +300,10 @@ decks:
       entity: sensor.main_import_power
 ```
 
+Padding values are stored on each deck item's `attributes`.
+
+`force_padding: true` is useful when a child card exposes its own padding support and Deck Card should override it. When `force_padding` is not enabled, child cards with their own padding support can keep control of their internal spacing.
+
 ## Options
 
 | Option | Description |
@@ -314,6 +331,8 @@ decks:
 The Deck Card editor includes:
 
 - `Setup` tab for layout, tab width, tab colours, and shared wrap controls.
-- `Card` tab for deck item order, tab icon/name, default tab, child card editing, item styling, and interactions.
+- `Card` tab for deck item order, icon/name, default tab, child card editing, item styling, and interactions.
 - Add, duplicate, delete, move left, and move right controls for deck items.
 - Native child-card editor support where Home Assistant exposes one.
+
+The live preview follows the selected deck item while editing.

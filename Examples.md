@@ -184,6 +184,42 @@ decks:
       vertical: true
 ```
 
+## Deck Card: Joined Gauge Group
+
+Use `separate_cards: false` when child cards should appear as a single grouped surface.
+
+```yaml
+type: custom:orbit-deck-card
+layout: wrap
+items_per_row: 4
+separate_cards: false
+decks:
+  - attributes:
+      padding_top: 5px
+      padding_bottom: 0px
+      padding_left: 0px
+      padding_right: 0px
+    card:
+      type: gauge
+      entity: sensor.main_import_power
+      name: Electric
+  - attributes: {}
+    card:
+      type: gauge
+      entity: sensor.boiler_power
+      name: Boiler
+  - attributes: {}
+    card:
+      type: gauge
+      entity: sensor.ups_battery
+      name: UPS Battery
+  - attributes: {}
+    card:
+      type: gauge
+      entity: sensor.ups_runtime
+      name: UPS Time
+```
+
 ## Deck Card: Tabs
 
 Tabs let you keep several cards in the same dashboard position and switch between them.
@@ -208,6 +244,33 @@ decks:
       type: history-graph
       entities:
         - sensor.main_import_power
+```
+
+## Deck Card: Per-Tab Action Override
+
+Deck Card actions live under each item's `attributes`. If no Deck Card action is configured, the child card keeps its own default action.
+
+```yaml
+type: custom:orbit-deck-card
+layout: tabs
+decks:
+  - attributes:
+      icon: mdi:flash
+      name: Energy
+      tap_action:
+        action: navigate
+        navigation_path: /dashboard-energy
+    card:
+      type: entities
+      entities:
+        - sensor.main_import_power
+        - sensor.main_export_power
+  - attributes:
+      icon: mdi:thermometer
+      name: Climate
+    card:
+      type: thermostat
+      entity: climate.lounge
 ```
 
 ## Browser Mod Popup

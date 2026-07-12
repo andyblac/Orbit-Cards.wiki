@@ -103,3 +103,37 @@ only when you intentionally want to disable an interaction.
 | `room_name` | `area_name` |
 | `navigate.navigation_path` | `tap_action.navigation_path` with `action: navigate` |
 
+## Tabbed Card To Deck Card
+
+Deck Card is compatible with the same basic item shape used by [`custom:tabbed-card`](https://github.com/kinghat/tabbed-card).
+
+Change:
+
+```yaml
+type: custom:tabbed-card
+tabs:
+  - attributes:
+      icon: mdi:home
+      label: Home
+    card:
+      type: entities
+      entities:
+        - light.lounge
+```
+
+to:
+
+```yaml
+type: custom:orbit-deck-card
+layout: tabs
+decks:
+  - attributes:
+      icon: mdi:home
+      label: Home
+    card:
+      type: entities
+      entities:
+        - light.lounge
+```
+
+Deck Card accepts `attributes.label`. When the visual editor opens the card, it saves that value back as `attributes.name`.

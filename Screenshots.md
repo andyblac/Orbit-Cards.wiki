@@ -36,12 +36,14 @@ These screenshots show Person, Standard, single Icon only, and grouped Icon only
 
 ## Deck Card
 
-Screenshots to add:
+Deck Card screenshots still need to be captured:
 
 - Deck Card in Wrap layout.
 - Deck Card in Tabs layout.
 - Deck Card visual editor, Setup tab.
 - Deck Card visual editor, Card tab.
+
+Suggested capture configs are available in [[Examples]] under the Deck Card sections.
 
 ## Suggested Future Screenshots
 

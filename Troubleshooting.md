@@ -78,3 +78,48 @@ In Home Assistant's add-card picker, clicking a card preview should add the card
 
 If preview clicks behave oddly, refresh the frontend resources and make sure only one copy of `orbit-cards.js` is registered.
 
+## Deck Card Child Editor Does Not Show
+
+Deck Card asks Home Assistant for the selected child card's editor.
+
+If the child card supports a visual editor, it appears inside Deck Card's `Card` section. If the child card does not expose a visual editor, Home Assistant shows YAML editing for that child card instead.
+
+If the editor area stays blank after adding a child card, save the card, refresh the dashboard editor, and reopen it.
+
+## Deck Card Padding Does Not Apply
+
+Padding is configured per deck item under `attributes`.
+
+```yaml
+decks:
+  - attributes:
+      force_padding: true
+      padding_top: 5px
+      padding_bottom: 0px
+      padding_left: 0px
+      padding_right: 0px
+    card:
+      type: custom:gauge-card-pro
+      entity: sensor.main_import_power
+```
+
+Some child cards manage their own padding. Enable `force_padding` when Deck Card should override the child card's padding support.
+
+If `force_padding` is off, a child card with its own padding support may keep control of its internal spacing.
+
+## Deck Card Actions Do Not Fire
+
+Deck Card action overrides live under each deck item's `attributes`.
+
+```yaml
+decks:
+  - attributes:
+      tap_action:
+        action: navigate
+        navigation_path: /dashboard-energy
+    card:
+      type: tile
+      entity: sensor.main_import_power
+```
+
+If no Deck Card action is configured, the child card keeps its own action behaviour.
