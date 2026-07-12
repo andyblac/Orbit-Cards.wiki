@@ -150,6 +150,30 @@ With HACS, bundled icons are served from:
 
 With manual install, copy `dist/icons` beside the JavaScript file.
 
+The visual editor icon picker has two tabs:
+
+- `Icons` searches Home Assistant Material Design Icons.
+- `Files` searches bundled Orbit icons and local icon files.
+
+<table>
+  <tr>
+    <th>Light theme</th>
+    <th>Dark theme</th>
+  </tr>
+  <tr>
+    <td valign="top"><img src="images/icon-picker-field-light.png" alt="Icon picker fields in light theme" width="420"></td>
+    <td valign="top"><img src="images/icon-picker-field-dark.png" alt="Icon picker fields in dark theme" width="420"></td>
+  </tr>
+  <tr>
+    <td valign="top"><img src="images/icon-picker-mdi-light.png" alt="Material icon picker list in light theme" width="260"></td>
+    <td valign="top"><img src="images/icon-picker-mdi-dark.png" alt="Material icon picker list in dark theme" width="260"></td>
+  </tr>
+  <tr>
+    <td valign="top"><img src="images/icon-picker-files-light.png" alt="Files icon picker list in light theme" width="260"></td>
+    <td valign="top"><img src="images/icon-picker-files-dark.png" alt="Files icon picker list in dark theme" width="260"></td>
+  </tr>
+</table>
+
 ## Local Icon Manifest
 
 Home Assistant does not always expose local directory listings. To make local icons easier to browse in the editor, create:

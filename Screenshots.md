@@ -104,6 +104,27 @@ These screenshots show Person, Standard, single Icon only, and grouped Icon only
   </tr>
 </table>
 
+## Icon Picker
+
+<table>
+  <tr>
+    <th>Light theme</th>
+    <th>Dark theme</th>
+  </tr>
+  <tr>
+    <td valign="top"><img src="images/icon-picker-field-light.png" alt="Icon picker fields in light theme" width="420"></td>
+    <td valign="top"><img src="images/icon-picker-field-dark.png" alt="Icon picker fields in dark theme" width="420"></td>
+  </tr>
+  <tr>
+    <td valign="top"><img src="images/icon-picker-mdi-light.png" alt="Material icon picker list in light theme" width="260"></td>
+    <td valign="top"><img src="images/icon-picker-mdi-dark.png" alt="Material icon picker list in dark theme" width="260"></td>
+  </tr>
+  <tr>
+    <td valign="top"><img src="images/icon-picker-files-light.png" alt="Files icon picker list in light theme" width="260"></td>
+    <td valign="top"><img src="images/icon-picker-files-dark.png" alt="Files icon picker list in dark theme" width="260"></td>
+  </tr>
+</table>
+
 ## Suggested Future Screenshots
 
 Useful extra captures for the wiki:
@@ -112,4 +133,3 @@ Useful extra captures for the wiki:
 - Deck Card visual editor, Card tab.
 - Area Card visual editor, Card tab.
 - Area Card visual editor, Interactions section.
-- Icon picker Files tab.
