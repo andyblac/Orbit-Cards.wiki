@@ -10,13 +10,7 @@ This page collects the current Orbit Cards screenshots used by the wiki.
 
 The Area Card shows an area-focused layout with an area name, status row, large area icon, side buttons, curved buttons, and optional action button.
 
-## Status And Action Cards
-
-<p>
-  <img src="https://raw.githubusercontent.com/andyblac/Orbit-Cards/master/images/Status-Action-Cards.png" alt="Orbit Status and Action Cards" width="560">
-</p>
-
-This image shows compact Status and Action card layouts, including grouped icon/action cards.
+Light and dark Area Card screenshots still need to be captured.
 
 ## Action Card Grouped
 
@@ -73,6 +67,8 @@ These screenshots show Person, Standard, single Icon only, and grouped Icon only
 
 Useful extra captures for the wiki:
 
+- Area Card in light theme.
+- Area Card in dark theme.
 - Deck Card visual editor, Setup tab.
 - Deck Card visual editor, Card tab.
 - Area Card visual editor, Card tab.
