@@ -36,6 +36,42 @@ The visual editor colour picker has two tabs:
 
 Theme colours discovered from the active Home Assistant theme are marked with `T`. Built-in fallback colours are marked with `S`.
 
+The `Theme` tab stores the selected theme colour name, while the `Color` tab stores a hex colour. Opening the `Color` tab from an existing theme colour resolves the current colour preview to hex so you can fine-tune it with Home Assistant's native colour picker.
+
+#### Theme Picker
+
+<table>
+  <tr>
+    <th>Light theme</th>
+    <th>Dark theme</th>
+  </tr>
+  <tr>
+    <td valign="top"><img src="images/color-theme-field-light.png" alt="Theme colour field in light theme" width="420"></td>
+    <td valign="top"><img src="images/color-theme-field-dark.png" alt="Theme colour field in dark theme" width="420"></td>
+  </tr>
+  <tr>
+    <td valign="top"><img src="images/color-theme-menu-light.png" alt="Theme colour picker list in light theme" width="260"></td>
+    <td valign="top"><img src="images/color-theme-menu-dark.png" alt="Theme colour picker list in dark theme" width="260"></td>
+  </tr>
+</table>
+
+#### Colour Picker
+
+<table>
+  <tr>
+    <th>Light theme</th>
+    <th>Dark theme</th>
+  </tr>
+  <tr>
+    <td valign="top"><img src="images/color-picker-field-light.png" alt="Hex colour field in light theme" width="420"></td>
+    <td valign="top"><img src="images/color-picker-field-dark.png" alt="Hex colour field in dark theme" width="420"></td>
+  </tr>
+  <tr>
+    <td valign="top"><img src="images/color-native-picker-light.png" alt="Native colour picker in light theme" width="320"></td>
+    <td valign="top"><img src="images/color-native-picker-dark.png" alt="Native colour picker in dark theme" width="320"></td>
+  </tr>
+</table>
+
 ### Light Colour
 
 Area Card also supports:
@@ -237,4 +273,3 @@ tap_action:
   action: navigate
   navigation_path: "#security"
 ```
-

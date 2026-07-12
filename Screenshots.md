@@ -68,6 +68,42 @@ These screenshots show Person, Standard, single Icon only, and grouped Icon only
   </tr>
 </table>
 
+## Colour And Theme Picker
+
+### Theme Picker
+
+<table>
+  <tr>
+    <th>Light theme</th>
+    <th>Dark theme</th>
+  </tr>
+  <tr>
+    <td valign="top"><img src="images/color-theme-field-light.png" alt="Theme colour field in light theme" width="420"></td>
+    <td valign="top"><img src="images/color-theme-field-dark.png" alt="Theme colour field in dark theme" width="420"></td>
+  </tr>
+  <tr>
+    <td valign="top"><img src="images/color-theme-menu-light.png" alt="Theme colour picker list in light theme" width="260"></td>
+    <td valign="top"><img src="images/color-theme-menu-dark.png" alt="Theme colour picker list in dark theme" width="260"></td>
+  </tr>
+</table>
+
+### Colour Picker
+
+<table>
+  <tr>
+    <th>Light theme</th>
+    <th>Dark theme</th>
+  </tr>
+  <tr>
+    <td valign="top"><img src="images/color-picker-field-light.png" alt="Hex colour field in light theme" width="420"></td>
+    <td valign="top"><img src="images/color-picker-field-dark.png" alt="Hex colour field in dark theme" width="420"></td>
+  </tr>
+  <tr>
+    <td valign="top"><img src="images/color-native-picker-light.png" alt="Native colour picker in light theme" width="320"></td>
+    <td valign="top"><img src="images/color-native-picker-dark.png" alt="Native colour picker in dark theme" width="320"></td>
+  </tr>
+</table>
+
 ## Suggested Future Screenshots
 
 Useful extra captures for the wiki:
@@ -76,5 +112,4 @@ Useful extra captures for the wiki:
 - Deck Card visual editor, Card tab.
 - Area Card visual editor, Card tab.
 - Area Card visual editor, Interactions section.
-- Color / Theme picker.
 - Icon picker Files tab.
