@@ -15,7 +15,7 @@ See [[Screenshots]] for Area Card, Status Card, Action Card, and Deck Card examp
 | Area Card | `custom:orbit-area-card` | Area overview cards with status text, main entity, area navigation, side buttons, curved buttons, and a standalone action button. |
 | Status Card | `custom:orbit-status-card` | State summary cards, person cards, and compact icon-only status groups. |
 | Action Card | `custom:orbit-action-card` | Compact scene, script, automation, button, camera, and shortcut controls. |
-| Deck Card | `custom:orbit-deck-card` | Group any Lovelace cards into a shared wrapped layout or switch between them with tabs. |
+| Deck Card | `custom:orbit-deck-card` | Group any Lovelace cards into rows, switch between them with tabs, or overlay compact controls on a main card. |
 
 ## Start Here
 

@@ -2,7 +2,7 @@
 
 Deck Card groups normal Lovelace cards into a shared Orbit layout.
 
-It can wrap cards into rows, or show them as tabs where one child card is visible at a time.
+It can wrap cards into rows, show them as tabs, or place compact child cards over a main card.
 
 ```yaml
 type: custom:orbit-deck-card
@@ -16,6 +16,7 @@ Deck Card was added in Orbit Cards v0.14.0.
 | --- | --- |
 | `wrap` | Showing several child cards together in rows. |
 | `tabs` | Switching between child cards in the same dashboard position. |
+| `overlay` | Placing compact controls around a main child card. |
 
 ## Wrap Layout
 
@@ -126,6 +127,48 @@ Tabs layout uses:
 
 If more than one deck item is marked as default, the first default item wins.
 
+## Overlay Layout
+
+Overlay layout uses the first deck item as the main card. Each remaining item is positioned over the main card at the top, right, bottom, or left.
+
+```yaml
+type: custom:orbit-deck-card
+layout: overlay
+decks:
+  - attributes:
+      force_padding: true
+      padding_right: 80px
+      padding_bottom: 80px
+    card:
+      type: entities
+      entities:
+        - light.lounge
+        - light.kitchen
+  - attributes:
+      position: right
+      width: 64px
+      height: 64px
+    card:
+      type: button
+      entity: light.lounge_lamp
+  - attributes:
+      position: bottom
+      width: 64px
+      height: 64px
+    card:
+      type: button
+      entity: scene.relax
+```
+
+Overlay layout uses:
+
+1. The first deck item as the main card that determines the Deck Card size.
+2. `attributes.position` on additional items to choose `top`, `right`, `bottom`, or `left`. The default is `right`.
+3. `attributes.width` and `attributes.height` to size each overlaid card. Both default to `64px`.
+4. The main item's padding controls when space should be reserved inside the main card for the overlaid controls.
+
+The visual editor labels the first item as **Main**. Position and size controls are shown only for the additional overlay items.
+
 ## Tab Width Modes
 
 | Mode | Behaviour |
@@ -215,7 +258,9 @@ decks:
 | `label` | Tab label accepted from tabbed-card configs. The editor saves it as `name`. |
 | `icon` | Tab icon. |
 | `default` | Selects this tab on page load. Only one tab should be default. |
-| `width` | Per-tab width when `tab_width_mode` is `custom`. |
+| `position` | Overlay layout position: `top`, `right`, `bottom`, or `left`. Defaults to `right`. |
+| `width` | Per-tab width in custom tab mode, or overlay item width. Overlay items default to `64px`. |
+| `height` | Overlay item height. Defaults to `64px`. |
 | `tap_action` | Optional tap action override for this deck item. |
 | `hold_action` | Optional hold action override for this deck item. |
 | `double_tap_action` | Optional double tap action override for this deck item. |
@@ -337,7 +382,7 @@ Padding values are stored on each deck item's `attributes`.
 
 | Option | Description |
 | --- | --- |
-| `layout` | `wrap` or `tabs`. Defaults to `wrap`. |
+| `layout` | `wrap`, `tabs`, or `overlay`. Defaults to `wrap`. |
 | `decks` | List of deck items. Each item contains `attributes` and `card`. |
 | `items_per_row` | Wrap layout only. Number of child cards per row. Defaults to `1`. |
 | `separate_cards` | Wrap layout only. Adds spacing and individual child card surfaces. |
@@ -346,6 +391,9 @@ Padding values are stored on each deck item's `attributes`.
 | `tab_color` | Tabs layout only. Inactive colour. |
 | `tab_active_color` | Tabs layout only. Active colour and underline colour. |
 | `tab_background_color` | Tabs layout only. Background colour. |
+| `attributes.position` | Overlay layout only. `top`, `right`, `bottom`, or `left`. |
+| `attributes.width` | Custom tab width or overlay item width. |
+| `attributes.height` | Overlay item height. |
 | `attributes.tap_action` | Optional per-item tap action override. |
 | `attributes.hold_action` | Optional per-item hold action override. |
 | `attributes.double_tap_action` | Optional per-item double tap action override. |
@@ -359,8 +407,8 @@ Padding values are stored on each deck item's `attributes`.
 
 The Deck Card editor includes:
 
-- `Setup` tab for layout, tab width, tab colours, and shared wrap controls.
-- `Card` tab for deck item order, icon/name, default tab, child card editing, item styling, and interactions.
+- `Setup` tab for choosing Wrap, Tabs, or Overlay and configuring layout-wide options.
+- `Card` tab for deck item order, tab details, overlay position and size, child card editing, item styling, and interactions.
 - Add, duplicate, delete, move left, and move right controls for deck items.
 - Native child-card editor support where Home Assistant exposes one.
 
