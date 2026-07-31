@@ -124,12 +124,13 @@ Tabs layout uses:
 2. `attributes.icon` as the tab icon.
 3. `attributes.default` to choose the tab selected on page load.
 4. `tab_width_mode` to control how tab widths are calculated. The default is `equal`.
+5. `tab_divider` to show or hide the horizontal and vertical tab dividers. Dividers are shown by default.
 
 If more than one deck item is marked as default, the first default item wins.
 
 ## Overlay Layout
 
-Overlay layout uses the first deck item as the main card. Each remaining item is positioned over the main card at the top, right, bottom, or left.
+Overlay layout uses the first deck item as the main card. Each remaining card or badge is positioned over it using precise pixel coordinates.
 
 ```yaml
 type: custom:orbit-deck-card
@@ -145,16 +146,20 @@ decks:
         - light.lounge
         - light.kitchen
   - attributes:
-      position: right
-      width: 64px
-      height: 64px
-    card:
-      type: button
+      left: 260
+      top: 16
+      width: 48
+      height: 48
+      transparent_background: true
+    badge:
+      type: entity
       entity: light.lounge_lamp
   - attributes:
-      position: bottom
-      width: 64px
-      height: 64px
+      left: 248
+      top: 80
+      width: 64
+      fit: crop
+      transparent_background: true
     card:
       type: button
       entity: scene.relax
@@ -163,11 +168,34 @@ decks:
 Overlay layout uses:
 
 1. The first deck item as the main card that determines the Deck Card size.
-2. `attributes.position` on additional items to choose `top`, `right`, `bottom`, or `left`. The default is `right`.
-3. `attributes.width` and `attributes.height` to size each overlaid card. Both default to `64px`.
-4. The main item's padding controls when space should be reserved inside the main card for the overlaid controls.
+2. `attributes.left` and `attributes.top` to position each additional item from the main card's top-left corner.
+3. `attributes.width` and `attributes.height` to resize or crop an item. Leave both unset to use the child card or badge's natural size.
+4. `attributes.fit` to choose `resize` or `crop`. Resize is the default and scales the child; crop keeps its original scale and clips it to the configured dimensions.
+5. `attributes.transparent_background` to remove the child card surface, border, and shadow when a control should blend into the main card.
+6. The main item's padding controls when space should be reserved inside the main card for overlaid controls.
 
-The visual editor labels the first item as **Main**. Position and size controls are shown only for the additional overlay items.
+Overlay children are contained inside the main card area. The visual editor labels the first item as **Main** and shows position, size, fit, and background controls only for additional overlay items.
+
+### Overlay Cards And Badges
+
+Additional overlay items can be normal Lovelace cards or native Home Assistant badges. Select **Cards** or **Badges** above the child picker in the visual editor.
+
+```yaml
+type: custom:orbit-deck-card
+layout: overlay
+decks:
+  - attributes: {}
+    card:
+      type: picture-entity
+      entity: camera.front_door
+  - attributes:
+      left: 12
+      top: 12
+      transparent_background: true
+    badge:
+      type: entity
+      entity: binary_sensor.front_door
+```
 
 ## Tab Width Modes
 
@@ -230,7 +258,7 @@ Deck Card accepts `attributes.label` from tabbed-card configs. When the visual e
 
 ## Deck Items
 
-Every entry in `decks` has two main parts:
+Every entry in `decks` contains `attributes` and either a `card` or a `badge`:
 
 ```yaml
 decks:
@@ -247,8 +275,9 @@ decks:
 | --- | --- |
 | `attributes` | Deck item metadata used by tabs and the editor. |
 | `card` | The child Lovelace card config. |
+| `badge` | The child Home Assistant badge config. Use instead of `card`. |
 
-`attributes` is owned by Deck Card. `card` is passed to Home Assistant as a normal Lovelace card.
+`attributes` is owned by Deck Card. The `card` or `badge` config is passed to Home Assistant as a normal child element.
 
 ## Attributes
 
@@ -258,9 +287,12 @@ decks:
 | `label` | Tab label accepted from tabbed-card configs. The editor saves it as `name`. |
 | `icon` | Tab icon. |
 | `default` | Selects this tab on page load. Only one tab should be default. |
-| `position` | Overlay layout position: `top`, `right`, `bottom`, or `left`. Defaults to `right`. |
-| `width` | Per-tab width in custom tab mode, or overlay item width. Overlay items default to `64px`. |
-| `height` | Overlay item height. Defaults to `64px`. |
+| `left` | Overlay child horizontal position in pixels from the main card's left edge. Defaults to `0`. |
+| `top` | Overlay child vertical position in pixels from the main card's top edge. Defaults to `0`. |
+| `width` | Per-tab width in custom tab mode, or optional overlay item width. Overlay items use their natural width when unset. |
+| `height` | Optional overlay item height. Overlay items use their natural height when unset. |
+| `fit` | Overlay fit mode: `resize` or `crop`. Defaults to `resize`. |
+| `transparent_background` | Removes the overlaid child's card background, border, and shadow. |
 | `tap_action` | Optional tap action override for this deck item. |
 | `hold_action` | Optional hold action override for this deck item. |
 | `double_tap_action` | Optional double tap action override for this deck item. |
@@ -270,9 +302,9 @@ decks:
 | `padding_left` | Optional left padding for this child card. |
 | `padding_right` | Optional right padding for this child card. |
 
-## Child Cards
+## Child Cards And Badges
 
-Deck Card can contain Home Assistant cards and custom cards.
+Deck Card can contain Home Assistant cards, custom cards, and native badges.
 
 ```yaml
 type: custom:orbit-deck-card
@@ -291,7 +323,7 @@ decks:
         - sensor.lounge_temperature
 ```
 
-If the child card exposes a visual editor, Deck Card uses that editor. If not, Home Assistant falls back to YAML editing for that child card.
+Use the **Cards** and **Badges** tabs in the child picker to choose the element type. If the child exposes a visual editor, Deck Card uses that editor. If not, Home Assistant falls back to YAML editing for that child.
 
 Cards that already have their own layout controls should usually keep those controls inside the child card. Use Deck Card padding only when you need the deck item itself to add spacing around the child.
 
@@ -383,17 +415,21 @@ Padding values are stored on each deck item's `attributes`.
 | Option | Description |
 | --- | --- |
 | `layout` | `wrap`, `tabs`, or `overlay`. Defaults to `wrap`. |
-| `decks` | List of deck items. Each item contains `attributes` and `card`. |
+| `decks` | List of deck items. Each item contains `attributes` and either `card` or `badge`. |
 | `items_per_row` | Wrap layout only. Number of child cards per row. Defaults to `1`. |
 | `separate_cards` | Wrap layout only. Adds spacing and individual child card surfaces. |
 | `tab_width_mode` | Tabs layout only. `equal`, `dynamic`, or `custom`. Defaults to `equal`. |
 | `tab_font_size` | Tabs layout only. CSS font size for tab labels. |
+| `tab_divider` | Tabs layout only. Shows horizontal and vertical dividers. Defaults to `true`; set to `false` to hide them. |
 | `tab_color` | Tabs layout only. Inactive colour. |
 | `tab_active_color` | Tabs layout only. Active colour and underline colour. |
 | `tab_background_color` | Tabs layout only. Background colour. |
-| `attributes.position` | Overlay layout only. `top`, `right`, `bottom`, or `left`. |
+| `attributes.left` | Overlay layout only. Horizontal position in pixels. Defaults to `0`. |
+| `attributes.top` | Overlay layout only. Vertical position in pixels. Defaults to `0`. |
 | `attributes.width` | Custom tab width or overlay item width. |
 | `attributes.height` | Overlay item height. |
+| `attributes.fit` | Overlay layout only. `resize` or `crop`. Defaults to `resize`. |
+| `attributes.transparent_background` | Overlay layout only. Removes the child surface, border, and shadow. |
 | `attributes.tap_action` | Optional per-item tap action override. |
 | `attributes.hold_action` | Optional per-item hold action override. |
 | `attributes.double_tap_action` | Optional per-item double tap action override. |
@@ -408,8 +444,8 @@ Padding values are stored on each deck item's `attributes`.
 The Deck Card editor includes:
 
 - `Setup` tab for choosing Wrap, Tabs, or Overlay and configuring layout-wide options.
-- `Card` tab for deck item order, tab details, overlay position and size, child card editing, item styling, and interactions.
+- `Card` tab for deck item order, tab details, overlay position/size/fit, child card or badge editing, item styling, and interactions.
 - Add, duplicate, delete, move left, and move right controls for deck items.
-- Native child-card editor support where Home Assistant exposes one.
+- Native card and badge pickers and child editors where Home Assistant exposes them.
 
 The live preview follows the selected deck item while editing.

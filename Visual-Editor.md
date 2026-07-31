@@ -19,7 +19,7 @@ The editors support:
 - Name picker for Area and Status names
 - Composed names using area, entity, device, floor, and custom text
 - Native mode selector for Status Card
-- Native child-card editor support for Deck Card
+- Native child-card and badge picker/editor support for Deck Card
 - Filtered entity pickers
 - Segmented controls for slots/items
 - Add/remove/reorder controls for grouped items
@@ -108,9 +108,11 @@ Examples:
 
 Deck Card has two editor tabs:
 
-- `Setup` controls the layout, wrap settings, tab width mode, tab font size, and tab colours.
-- `Card` controls the selected deck item, including tab icon, tab name, default tab, child card, item style, and interactions.
+- `Setup` controls the Wrap, Tabs, or Overlay layout and its layout-wide options. Tabs settings include width mode, font size, colours, and optional dividers.
+- `Card` controls the selected deck item, including tab icon, tab name, default tab, child card or badge, item style, and interactions.
 
 The deck item toolbar can add, duplicate, delete, and reorder items. The live preview follows the selected item while editing.
 
-When a child card exposes a Home Assistant visual editor, Deck Card shows that editor inside the Card section. If the child card does not expose one, Home Assistant shows the YAML editor for that child card.
+The child picker has **Badges** and **Cards** tabs and uses Home Assistant's native pickers. When a child exposes a Home Assistant visual editor, Deck Card shows it inside the Card section. If the child does not expose one, Home Assistant shows the YAML editor for that child.
+
+In Overlay layout, the first item is the main card. Additional items receive precise left/top position controls, optional width/height controls, a Crop/Resize fit selector, and a transparent-background toggle.

@@ -82,7 +82,7 @@ If preview clicks behave oddly, refresh the frontend resources and make sure onl
 
 Deck Card asks Home Assistant for the selected child card's editor.
 
-If the child card supports a visual editor, it appears inside Deck Card's `Card` section. If the child card does not expose a visual editor, Home Assistant shows YAML editing for that child card instead.
+If the child card or badge supports a visual editor, it appears inside Deck Card's `Card` section. If the child does not expose a visual editor, Home Assistant shows YAML editing for that child instead.
 
 If the editor area stays blank after adding a child card, save the card, refresh the dashboard editor, and reopen it.
 
@@ -123,3 +123,29 @@ decks:
 ```
 
 If no Deck Card action is configured, the child card keeps its own action behaviour.
+
+## Overlay Child Is The Wrong Size
+
+Overlay cards and badges use their natural size when `attributes.width` and `attributes.height` are unset.
+
+Deck Card offers two fit modes:
+
+- `resize` scales the child to the configured dimensions and is the default.
+- `crop` keeps the child's scale and clips it to the configured dimensions.
+
+If only width or height is configured in Resize mode, Deck Card preserves the child's aspect ratio.
+
+## Overlay Child Has An Unwanted Card Surface
+
+Enable the per-item transparent background option, or set:
+
+```yaml
+decks:
+  - attributes:
+      transparent_background: true
+    badge:
+      type: entity
+      entity: binary_sensor.front_door
+```
+
+This removes the overlaid child's background, border, and shadow so it can blend into the main card.

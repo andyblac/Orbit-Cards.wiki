@@ -270,6 +270,42 @@ decks:
       entity: climate.lounge
 ```
 
+## Deck Card: Overlay Controls
+
+Overlay layout uses the first item as the main card and places later cards or badges over it. Position values are pixels from the main card's top-left corner.
+
+```yaml
+type: custom:orbit-deck-card
+layout: overlay
+decks:
+  - attributes:
+      force_padding: true
+      padding_right: 72px
+    card:
+      type: picture-entity
+      entity: camera.front_door
+  - attributes:
+      left: 12
+      top: 12
+      width: 48
+      height: 48
+      transparent_background: true
+    badge:
+      type: entity
+      entity: binary_sensor.front_door
+  - attributes:
+      left: 240
+      top: 72
+      width: 64
+      fit: resize
+      transparent_background: true
+    card:
+      type: button
+      entity: light.porch
+```
+
+Leave `width` and `height` unset to keep the child's natural size. Use `fit: crop` when the configured dimensions should clip rather than scale the child.
+
 ## Browser Mod Popup
 
 ```yaml
