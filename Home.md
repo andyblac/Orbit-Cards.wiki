@@ -4,6 +4,8 @@ Welcome to the Orbit Cards wiki.
 
 Orbit Cards is a collection of modern Home Assistant dashboard cards with a shared visual style, visual editors, dynamic colours, custom icons, actions, popups, and compact grouped layouts.
 
+Orbit Cards is available directly from the default HACS repository. Search for `Orbit Cards` in HACS, or see [[Installation]] for the manual installation fallback.
+
 ## Screenshots
 
 See [[Screenshots]] for Area Card, Status Card, Action Card, and Deck Card examples in light and dark themes where available.

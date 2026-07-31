@@ -1,22 +1,14 @@
 # Installation
 
-Orbit Cards can be installed through HACS or manually as a Lovelace resource.
+Orbit Cards is available directly from the default HACS repository. Manual installation is also available as a fallback.
 
 ## HACS
 
-1. Open HACS.
-2. Go to `Frontend`.
-3. Open the menu and choose `Custom repositories`.
-4. Add this repository:
-
-   ```text
-   https://github.com/andyblac/Orbit-Cards
-   ```
-
-5. Select category `Dashboard`.
-6. Install `Orbit Cards`.
-7. Refresh Home Assistant.
-8. Add one of the Orbit cards from the dashboard card picker.
+1. Open HACS in Home Assistant.
+2. Search for `Orbit Cards`.
+3. Select `Orbit Cards`, then choose `Download`.
+4. Refresh Home Assistant when the download is complete.
+5. Add one of the Orbit cards from the dashboard card picker.
 
 ## Manual Install
 
