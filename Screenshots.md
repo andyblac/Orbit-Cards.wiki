@@ -37,13 +37,17 @@ These screenshots show Person, Standard, single Icon only, and grouped Icon only
 
 ### Heading Badges
 
-<img src="images/status-badge-heading-dark.png" alt="Orbit Status Badges in a Room Trends Heading card" width="820">
+| Light theme | Dark theme |
+| --- | --- |
+| <img src="images/status-badge-heading-light.png" alt="Orbit Status Badges in a Room Trends Heading card using the light theme" width="500"> | <img src="images/status-badge-heading-dark.png" alt="Orbit Status Badges in a Room Trends Heading card using the dark theme" width="500"> |
 
-This dark-theme Heading card shows several Orbit Status Badges together, including an active Area Count.
+These Heading cards show several Orbit Status Badges together, including an active Area Count.
 
 ### Active Entities Dialog
 
-<img src="images/status-badge-active-entities-dark.png" alt="Orbit Status Badge Active entities dialog with three lamps and a group power control" width="390">
+| Light theme | Dark theme |
+| --- | --- |
+| <img src="images/status-badge-active-entities-light.png" alt="Orbit Status Badge Active entities dialog using the light theme" width="360"> | <img src="images/status-badge-active-entities-dark.png" alt="Orbit Status Badge Active entities dialog using the dark theme" width="360"> |
 
 Tapping an Area Count opens the Active Entities dialog. It shows each active entity's state and duration, plus supported individual and group controls.
 

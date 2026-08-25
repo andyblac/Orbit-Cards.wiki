@@ -11,7 +11,9 @@ entity: binary_sensor.front_door_contact_sensor
 
 It can be used anywhere Home Assistant accepts badges, including dashboard badge rows and Heading card badges. Entity is the default state, so an existing Entity badge can usually be converted by changing only its `type`.
 
-<img src="images/status-badge-heading-dark.png" alt="Orbit Status Badges in a Room Trends Heading card" width="820">
+| Light theme | Dark theme |
+| --- | --- |
+| <img src="images/status-badge-heading-light.png" alt="Orbit Status Badges in a Room Trends Heading card using the light theme" width="500"> | <img src="images/status-badge-heading-dark.png" alt="Orbit Status Badges in a Room Trends Heading card using the dark theme" width="500"> |
 
 The example above combines Area Count and Entity-style status badges in a Home Assistant Heading card.
 
@@ -112,7 +114,9 @@ hide: []
 
 Area Count badges open **Active entities** on tap by default:
 
-<img src="images/status-badge-active-entities-dark.png" alt="Orbit Status Badge Active entities dialog with three lamps and a group power control" width="390">
+| Light theme | Dark theme |
+| --- | --- |
+| <img src="images/status-badge-active-entities-light.png" alt="Orbit Status Badge Active entities dialog using the light theme" width="360"> | <img src="images/status-badge-active-entities-dark.png" alt="Orbit Status Badge Active entities dialog using the dark theme" width="360"> |
 
 The dialog:
 
