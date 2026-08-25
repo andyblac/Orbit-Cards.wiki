@@ -2,13 +2,13 @@
 
 Welcome to the Orbit Cards wiki.
 
-Orbit Cards is a collection of modern Home Assistant dashboard cards with a shared visual style, visual editors, dynamic colours, custom icons, actions, popups, and compact grouped layouts.
+Orbit Cards is a collection of modern Home Assistant dashboard cards and badges with a shared visual style, visual editors, dynamic colours, custom icons, actions, popups, and compact grouped layouts.
 
 Orbit Cards is available directly from the default HACS repository. Search for `Orbit Cards` in HACS, or see [[Installation]] for the manual installation fallback.
 
 ## Screenshots
 
-See [[Screenshots]] for Area Card, Status Card, Action Card, and Deck Card examples in light and dark themes where available.
+See [[Screenshots]] for Area Card, Status Card, Status Badge, Action Card, and Deck Card examples in light and dark themes where available.
 
 ## Cards
 
@@ -19,6 +19,12 @@ See [[Screenshots]] for Area Card, Status Card, Action Card, and Deck Card examp
 | Action Card | `custom:orbit-action-card` | Compact scene, script, automation, button, camera, and shortcut controls. |
 | Deck Card | `custom:orbit-deck-card` | Group any Lovelace cards into rows, switch between them with tabs, or overlay compact controls on a main card. |
 
+## Badges
+
+| Badge | Type | Best for |
+| --- | --- | --- |
+| Status Badge | `custom:orbit-status-badge` | Entity-compatible badges, area/domain active counts, live template values, and compact Deck Card overlays. |
+
 ## Start Here
 
 - [[Installation]]
@@ -27,6 +33,7 @@ See [[Screenshots]] for Area Card, Status Card, Action Card, and Deck Card examp
 - [[Status Card]]
 - [[Action Card]]
 - [[Deck Card]]
+- [[Status Badge]]
 - [[Visual Editor]]
 - [[Examples]]
 - [[Screenshots]]

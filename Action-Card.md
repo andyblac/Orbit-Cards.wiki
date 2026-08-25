@@ -18,6 +18,8 @@ main_entity: scene.movie_time
 accent_color: blue
 ```
 
+When a single or grouped Action Card entity is `unavailable`, its normal icon remains visible with a small exclamation badge.
+
 ## Default Tap Actions
 
 Default tap actions are selected from the entity domain.

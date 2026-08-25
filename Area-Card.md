@@ -142,6 +142,8 @@ main_entity: light.living_room
 
 The main entity drives the large icon, main icon colour, and main icon interactions.
 
+If the main entity, a side button entity, or a curved button entity is `unavailable`, its normal icon remains visible with a small exclamation badge.
+
 ## Main Icon Source
 
 ```yaml

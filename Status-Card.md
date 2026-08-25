@@ -18,6 +18,8 @@ type: custom:orbit-status-card
 | `icon_only` | Compact square icon card with optional numeric badge. |
 | `person` | Person card with picture, tracker status, zone badge, ETA, and battery badges. |
 
+Unavailable main entities, grouped Icon only entities, and Person-mode status entities keep their normal icon and show a small exclamation badge.
+
 ## Standard Mode
 
 ```yaml
@@ -103,12 +105,16 @@ separate_cards: true
 entities:
   - entity: sensor.recycle_collection
     accent_on_color: blue
-    label_template: state_attr('sensor.recycle_collection', 'daysTo')
-    state_template: state_attr('sensor.recycle_collection', 'daysTo') | int < 2
+    label_template: >-
+      {{ state_attr('sensor.recycle_collection', 'daysTo') }}
+    state_template: >-
+      {{ state_attr('sensor.recycle_collection', 'daysTo') | int < 2 }}
   - entity: sensor.rubbish_collection
     accent_on_color: green
-    label_template: state_attr('sensor.rubbish_collection', 'daysTo')
-    state_template: state_attr('sensor.rubbish_collection', 'daysTo') | int < 2
+    label_template: >-
+      {{ state_attr('sensor.rubbish_collection', 'daysTo') }}
+    state_template: >-
+      {{ state_attr('sensor.rubbish_collection', 'daysTo') | int < 2 }}
 ```
 
 ## Person Mode
@@ -149,11 +155,15 @@ Battery badge taps always open `more-info` for the battery entity.
 type: custom:orbit-status-card
 mode: icon_only
 main_entity: sensor.recycle_collection
-state_template: state_attr('sensor.recycle_collection', 'daysTo') | int < 2
-label_template: state_attr('sensor.recycle_collection', 'daysTo')
+state_template: >-
+  {{ state_attr('sensor.recycle_collection', 'daysTo') | int < 2 }}
+label_template: >-
+  {{ state_attr('sensor.recycle_collection', 'daysTo') }}
 accent_on_color: green
 accent_off_color: theme
 ```
+
+These fields use Home Assistant's native Jinja renderer and update automatically when referenced entities change. New templates should include Jinja delimiters. Legacy bare expressions are migrated when the card is loaded in the visual editor.
 
 For Icon only mode, numeric `0` is OFF and values greater than `0` are ON unless `state_template` overrides detection.
 

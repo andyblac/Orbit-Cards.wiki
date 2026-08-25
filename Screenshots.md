@@ -33,6 +33,20 @@ These screenshots show grouped Action Card layouts in light and dark themes.
 
 These screenshots show Person, Standard, single Icon only, and grouped Icon only Status Card layouts in both light and dark themes.
 
+## Status Badge
+
+### Heading Badges
+
+<img src="images/status-badge-heading-dark.png" alt="Orbit Status Badges in a Room Trends Heading card" width="820">
+
+This dark-theme Heading card shows several Orbit Status Badges together, including an active Area Count.
+
+### Active Entities Dialog
+
+<img src="images/status-badge-active-entities-dark.png" alt="Orbit Status Badge Active entities dialog with three lamps and a group power control" width="390">
+
+Tapping an Area Count opens the Active Entities dialog. It shows each active entity's state and duration, plus supported individual and group controls.
+
 ## Deck Card
 
 ### Wrap Layout

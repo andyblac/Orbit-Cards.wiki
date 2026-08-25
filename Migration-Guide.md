@@ -137,3 +137,22 @@ decks:
 ```
 
 Deck Card accepts `attributes.label`. When the visual editor opens the card, it saves that value back as `attributes.name`.
+
+## Native Template Migration
+
+Area Card button state templates and Status Card state/label templates now use Home Assistant's native Jinja renderer.
+
+Legacy bare expressions such as:
+
+```yaml
+state_template: state_attr('fan.wetroom_extractor_fan', 'percentage') | int > 50
+```
+
+are migrated when the card is loaded in the visual editor:
+
+```yaml
+state_template: >-
+  {{ state_attr('fan.wetroom_extractor_fan', 'percentage') | int > 50 }}
+```
+
+Templates that already contain Jinja delimiters are preserved unchanged.

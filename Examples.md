@@ -85,8 +85,52 @@ main_entity: sensor.recycle_collection
 main_entity_icon: mdi:recycle
 accent_on_color: green
 accent_off_color: theme
-label_template: state_attr('sensor.recycle_collection', 'daysTo')
-state_template: state_attr('sensor.recycle_collection', 'daysTo') | int < 2
+label_template: >-
+  {{ state_attr('sensor.recycle_collection', 'daysTo') }}
+state_template: >-
+  {{ state_attr('sensor.recycle_collection', 'daysTo') | int < 2 }}
+```
+
+## Status Badge: Area Light Count
+
+```yaml
+type: custom:orbit-status-badge
+state_source: area_count
+area: kitchen
+domain: light
+hide:
+  - hidden
+  - label: maintenance
+```
+
+Tap uses the built-in **Active entities** dialog by default, with entity details and supported off/close/lock controls.
+
+## Status Badge: Live Template
+
+```yaml
+type: custom:orbit-status-badge
+state_source: template
+name: Net power
+state_template: >-
+  {{ (states('sensor.consumer_unit_power') | float(0)
+      - states('sensor.boiler_power') | float(0)) | round(2) }} kW
+active_template: >-
+  {{ states('sensor.consumer_unit_power') | float(0) > 50 }}
+```
+
+## Status Badge: Overlay Badge With Template Visibility
+
+```yaml
+type: custom:orbit-status-badge
+display_style: badge
+card_visibility: template
+state_source: template
+entity: sensor.consumer_unit_power
+active_template: >-
+  {{ states('sensor.consumer_unit_power') | float(0) > 50 }}
+inactive_template: >-
+  {{ states('sensor.consumer_unit_power') | float(0) <= 50 }}
+card_color: primary-color
 ```
 
 ## Status Card: Icon Group

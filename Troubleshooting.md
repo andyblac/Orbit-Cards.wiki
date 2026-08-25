@@ -149,3 +149,36 @@ decks:
 ```
 
 This removes the overlaid child's background, border, and shadow so it can blend into the main card.
+
+The same `attributes.transparent_background` switch is available for Wrap and Tabs items. Tabs and joined Wrap layouts enable it by default; set it explicitly to `false` when the child should keep its own surface.
+
+## Deck Card Child Visibility Does Not Apply
+
+Put Home Assistant `visibility` conditions inside the child `card` or `badge` config, not inside Deck Card `attributes`:
+
+```yaml
+decks:
+  - attributes:
+      name: Energy
+    card:
+      type: entities
+      entities:
+        - sensor.main_import_power
+      visibility:
+        - condition: state
+          entity: input_boolean.show_energy
+          state: "on"
+```
+
+Child visibility is supported in Wrap and Tabs layouts. It is intentionally not applied in Overlay layout, where children use fixed positions.
+
+## Template Does Not Update Or Shows An Error
+
+New Orbit templates use Home Assistant's native Jinja renderer and should include Jinja delimiters:
+
+```yaml
+state_template: >-
+  {{ states('sensor.example') | float(0) > 0 }}
+```
+
+Open and save older Area or Status cards in the visual editor to migrate supported legacy bare expressions automatically. The Status Badge editor also shows native template-rendering errors below the affected field.

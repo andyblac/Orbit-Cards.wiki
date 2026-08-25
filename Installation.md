@@ -19,10 +19,10 @@ Orbit Cards is available directly from the default HACS repository. Manual insta
    /config/www/orbit-cards.js
    ```
 
-3. Optional: to use bundled `orbit:` icons with a manual install, copy `dist/icons` to:
+3. Optional: to use bundled `orbit:` icons with a manual install, copy `dist/manifest.json` and the `dist/*.svg` files beside `orbit-cards.js` in:
 
    ```text
-   /config/www/icons
+   /config/www
    ```
 
 4. In Home Assistant, go to `Settings` -> `Dashboards` -> `Resources`.
@@ -49,5 +49,6 @@ Orbit Cards appear in Home Assistant's card picker:
 - Orbit Status Card
 - Orbit Action Card
 - Orbit Deck Card
+- Orbit Status Badge (from a dashboard badge or Heading card badge picker)
 
 Home Assistant 2026.6 and newer can also suggest Orbit Cards from selected entities.

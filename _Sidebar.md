@@ -7,6 +7,7 @@
 - [[Status Card]]
 - [[Action Card]]
 - [[Deck Card]]
+- [[Status Badge]]
 - [[Visual Editor]]
 - [[Examples]]
 - [[Screenshots]]

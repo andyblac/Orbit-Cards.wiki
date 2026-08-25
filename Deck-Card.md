@@ -56,6 +56,7 @@ Wrap layout uses:
 1. `items_per_row` to control how many child cards appear on each row.
 2. `separate_cards` to choose between individual child card spacing or one grouped surface.
 3. Per-item padding controls when a child card needs small spacing adjustments.
+4. Native child `visibility` conditions to remove hidden items and reflow the remaining cards.
 
 Use `separate_cards: false` when the child cards should feel like one joined group:
 
@@ -125,6 +126,7 @@ Tabs layout uses:
 3. `attributes.default` to choose the tab selected on page load.
 4. `tab_width_mode` to control how tab widths are calculated. The default is `equal`.
 5. `tab_divider` to show or hide the horizontal and vertical tab dividers. Dividers are shown by default.
+6. Native child `visibility` conditions to hide both a child and its tab.
 
 If more than one deck item is marked as default, the first default item wins.
 
@@ -292,7 +294,7 @@ decks:
 | `width` | Per-tab width in custom tab mode, or optional overlay item width. Overlay items use their natural width when unset. |
 | `height` | Optional overlay item height. Overlay items use their natural height when unset. |
 | `fit` | Overlay fit mode: `resize` or `crop`. Defaults to `resize`. |
-| `transparent_background` | Removes the overlaid child's card background, border, and shadow. |
+| `transparent_background` | Controls the child surface, border, and shadow in Wrap, Tabs, and secondary Overlay items. |
 | `tap_action` | Optional tap action override for this deck item. |
 | `hold_action` | Optional hold action override for this deck item. |
 | `double_tap_action` | Optional double tap action override for this deck item. |
@@ -326,6 +328,38 @@ decks:
 Use the **Cards** and **Badges** tabs in the child picker to choose the element type. If the child exposes a visual editor, Deck Card uses that editor. If not, Home Assistant falls back to YAML editing for that child.
 
 Cards that already have their own layout controls should usually keep those controls inside the child card. Use Deck Card padding only when you need the deck item itself to add spacing around the child.
+
+## Child Visibility
+
+Wrap and Tabs layouts honour Home Assistant `visibility` conditions stored inside each child `card` or `badge` config:
+
+```yaml
+type: custom:orbit-deck-card
+layout: tabs
+decks:
+  - attributes:
+      name: Energy
+      icon: mdi:flash
+    card:
+      type: entities
+      entities:
+        - sensor.main_import_power
+      visibility:
+        - condition: state
+          entity: input_boolean.show_energy
+          state: "on"
+  - attributes:
+      name: Home
+      icon: mdi:home
+    card:
+      type: entities
+      entities:
+        - light.lounge
+```
+
+When a Wrap child becomes hidden, the visible children reflow into the available columns. When a Tabs child becomes hidden, its tab is removed; if it was selected, Deck Card falls back to the first visible tab. Hidden children continue observing their conditions so they can reappear without rebuilding the dashboard.
+
+Overlay layout does not apply child visibility conditions because overlay positioning depends on a fixed item list.
 
 ## Interactions
 
@@ -373,7 +407,7 @@ This means you can leave Deck Card interactions unset for normal child-card beha
 
 ## Styling
 
-Deck Card supports shared styling for tabs and per-item styling for child card spacing.
+Deck Card supports shared styling for tabs and per-item styling for child surfaces and spacing.
 
 ```yaml
 type: custom:orbit-deck-card
@@ -410,6 +444,19 @@ Padding values are stored on each deck item's `attributes`.
 
 `force_padding: true` is useful when a child card exposes its own padding support and Deck Card should override it. When `force_padding` is not enabled, child cards with their own padding support can keep control of their internal spacing.
 
+Use `attributes.transparent_background` to control whether Deck Card removes a child's own surface, border, and shadow:
+
+```yaml
+decks:
+  - attributes:
+      transparent_background: false
+    card:
+      type: tile
+      entity: light.lounge
+```
+
+The editor defaults this to enabled for Tabs and joined Wrap layouts (`separate_cards: false`), and disabled for separate Wrap cards and secondary Overlay items. An explicit `true` or `false` overrides that layout default.
+
 ## Options
 
 | Option | Description |
@@ -429,7 +476,7 @@ Padding values are stored on each deck item's `attributes`.
 | `attributes.width` | Custom tab width or overlay item width. |
 | `attributes.height` | Overlay item height. |
 | `attributes.fit` | Overlay layout only. `resize` or `crop`. Defaults to `resize`. |
-| `attributes.transparent_background` | Overlay layout only. Removes the child surface, border, and shadow. |
+| `attributes.transparent_background` | Wrap, Tabs, and secondary Overlay items. Overrides the layout default for the child surface, border, and shadow. |
 | `attributes.tap_action` | Optional per-item tap action override. |
 | `attributes.hold_action` | Optional per-item hold action override. |
 | `attributes.double_tap_action` | Optional per-item double tap action override. |
@@ -447,5 +494,7 @@ The Deck Card editor includes:
 - `Card` tab for deck item order, tab details, overlay position/size/fit, child card or badge editing, item styling, and interactions.
 - Add, duplicate, delete, move left, and move right controls for deck items.
 - Native card and badge pickers and child editors where Home Assistant exposes them.
+- The selected child's registered card/badge name in the Card tab heading.
+- A transparent-background switch in supported layouts.
 
-The live preview follows the selected deck item while editing.
+The live preview follows the selected deck item while editing. The Cards/Badges type tabs are shown while choosing a child and hidden after a type has been selected.

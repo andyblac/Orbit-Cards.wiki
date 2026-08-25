@@ -148,7 +148,7 @@ With HACS, bundled icons are served from:
 /hacsfiles/Orbit-Cards/icons/
 ```
 
-With manual install, copy `dist/icons` beside the JavaScript file.
+With a manual install, copy `dist/manifest.json` and the `dist/*.svg` files beside `orbit-cards.js` in `/config/www`.
 
 The visual editor icon picker has two tabs:
 
@@ -297,3 +297,27 @@ tap_action:
   action: navigate
   navigation_path: "#security"
 ```
+
+## Native Templates
+
+Orbit components that support templates use Home Assistant's native Jinja renderer. Referenced entity changes update the rendered result automatically.
+
+Use Jinja delimiters in new YAML:
+
+```yaml
+state_template: >-
+  {{ state_attr('fan.wetroom_extractor_fan', 'percentage') | int > 50 }}
+```
+
+Legacy bare expressions are migrated automatically when an affected card is loaded in the visual editor:
+
+```yaml
+# Legacy
+state_template: state_attr('fan.wetroom_extractor_fan', 'percentage') | int > 50
+```
+
+Existing templates that already contain Jinja delimiters are left unchanged.
+
+## Unavailable Entity Indicators
+
+Area, Status, and Action Cards show a small exclamation badge on entity controls whose Home Assistant state is `unavailable`. This applies to main controls and the applicable side, curved, grouped, and person-status controls, making unavailable entities visible without replacing their normal icon.

@@ -1,6 +1,6 @@
 # Visual Editor
 
-Each Orbit card includes a visual editor. Most configuration can be completed without writing YAML.
+Each Orbit card and the Orbit Status Badge include a visual editor. Most configuration can be completed without writing YAML.
 
 YAML remains useful for:
 
@@ -20,6 +20,7 @@ The editors support:
 - Composed names using area, entity, device, floor, and custom text
 - Native mode selector for Status Card
 - Native child-card and badge picker/editor support for Deck Card
+- Header/Badge mode, Entity/Area Count/Template states, visibility controls, Area Count hide filters, and native state-content controls for Status Badge
 - Filtered entity pickers
 - Segmented controls for slots/items
 - Add/remove/reorder controls for grouped items
@@ -113,6 +114,19 @@ Deck Card has two editor tabs:
 
 The deck item toolbar can add, duplicate, delete, and reorder items. The live preview follows the selected item while editing.
 
-The child picker has **Badges** and **Cards** tabs and uses Home Assistant's native pickers. When a child exposes a Home Assistant visual editor, Deck Card shows it inside the Card section. If the child does not expose one, Home Assistant shows the YAML editor for that child.
+The child picker has **Badges** and **Cards** tabs and uses Home Assistant's native pickers. These type tabs disappear after a child type is selected. When a child exposes a Home Assistant visual editor, Deck Card shows it inside the Card section. If the child does not expose one, Home Assistant shows the YAML editor for that child.
 
-In Overlay layout, the first item is the main card. Additional items receive precise left/top position controls, optional width/height controls, a Crop/Resize fit selector, and a transparent-background toggle.
+The Card tab heading shows the selected child's registered name. Wrap, Tabs, and secondary Overlay items expose the transparent-background switch. In Overlay layout, the first item is the main card; additional items receive precise left/top position controls, optional width/height controls, and a Crop/Resize fit selector.
+
+## Status Badge Editor
+
+Status Badge has Header and Badge modes.
+
+- Header mode offers Entity, Area Count, and Template state types, plus displayed-element and native state-content controls.
+- Badge mode offers Always, State, and Template visibility choices for a compact icon-only overlay badge, with an Entity picker available in every visibility mode.
+- Template visibility has separate Active and Inactive templates; the badge is hidden when neither is truthy.
+- Area Count's Hide control excludes Home Assistant-hidden entities and entities with selected labels.
+- Area Count supports selecting multiple device classes when the selected domain exposes them.
+- Area Count defaults to the Active entities tap action, which opens the entity details/control dialog.
+- Template fields use Home Assistant's native template selector and show rendering errors in the editor.
+- Content controls include native state colours, custom active/inactive colours and icons, and the composed Name picker.
