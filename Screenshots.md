@@ -35,11 +35,19 @@ These screenshots show Person, Standard, single Icon only, and grouped Icon only
 
 ## Status Badge
 
-### Heading Badges
+### Badge
 
 | Light theme | Dark theme |
 | --- | --- |
-| <img src="images/status-badge-heading-light.png" alt="Orbit Status Badges in a Room Trends Heading card using the light theme" width="500"> | <img src="images/status-badge-heading-dark.png" alt="Orbit Status Badges in a Room Trends Heading card using the dark theme" width="500"> |
+| <img src="images/status-badge-badge-light.png" alt="Orbit Status Badge using the Home Assistant Badge type in the light theme" width="500"> | <img src="images/status-badge-badge-dark.png" alt="Orbit Status Badge using the Home Assistant Badge type in the dark theme" width="500"> |
+
+These examples show Orbit Status Badges using Home Assistant's `Badge` type.
+
+### Heading Badge
+
+| Light theme | Dark theme |
+| --- | --- |
+| <img src="images/status-badge-heading-badge-light.png" alt="Orbit Status Badge using the Home Assistant Heading badge type in the light theme" width="500"> | <img src="images/status-badge-heading-badge-dark.png" alt="Orbit Status Badge using the Home Assistant Heading badge type in the dark theme" width="500"> |
 
 These Heading cards show several Orbit Status Badges together, including an active Area Count.
 

@@ -11,13 +11,23 @@ entity: binary_sensor.front_door_contact_sensor
 
 It can be used anywhere Home Assistant accepts badges, including dashboard badge rows and Heading card badges. Entity is the default state, so an existing Entity badge can usually be converted by changing only its `type`.
 
+Home Assistant exposes two badge types: **Badge** (`LovelaceBadge`) and **Heading badge** (`LovelaceHeadingBadge`). These placement types are separate from Orbit's Header and Badge display modes described below.
+
+### Badge
+
 | Light theme | Dark theme |
 | --- | --- |
-| <img src="images/status-badge-heading-light.png" alt="Orbit Status Badges in a Room Trends Heading card using the light theme" width="500"> | <img src="images/status-badge-heading-dark.png" alt="Orbit Status Badges in a Room Trends Heading card using the dark theme" width="500"> |
+| <img src="images/status-badge-badge-light.png" alt="Orbit Status Badge using the Home Assistant Badge type in the light theme" width="500"> | <img src="images/status-badge-badge-dark.png" alt="Orbit Status Badge using the Home Assistant Badge type in the dark theme" width="500"> |
+
+### Heading Badge
+
+| Light theme | Dark theme |
+| --- | --- |
+| <img src="images/status-badge-heading-badge-light.png" alt="Orbit Status Badge using the Home Assistant Heading badge type in the light theme" width="500"> | <img src="images/status-badge-heading-badge-dark.png" alt="Orbit Status Badge using the Home Assistant Heading badge type in the dark theme" width="500"> |
 
 The example above combines Area Count and Entity-style status badges in a Home Assistant Heading card.
 
-## Modes
+## Orbit Display Modes
 
 | Mode | Use for |
 | --- | --- |
