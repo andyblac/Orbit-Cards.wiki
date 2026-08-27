@@ -57,7 +57,7 @@ These Heading cards show several Orbit Status Badges together, including an acti
 | --- | --- |
 | <img src="images/status-badge-active-entities-light.png" alt="Orbit Status Badge Active entities dialog using the light theme" width="360"> | <img src="images/status-badge-active-entities-dark.png" alt="Orbit Status Badge Active entities dialog using the dark theme" width="360"> |
 
-Tapping an Area Count opens the Active Entities dialog. It shows each active entity's state and duration, plus supported individual and group controls.
+Tapping an Area Count opens the Current state dialog. Current development builds show each active entity's area, state, and duration, plus supported individual and group controls, and request confirmation before a group turn-off. These captures retain the earlier **Active entities** title and do not yet show the added area line; current builds use a localized **Currently {state}** title.
 
 ## Deck Card
 

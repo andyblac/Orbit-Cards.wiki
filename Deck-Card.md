@@ -405,6 +405,8 @@ Priority:
 
 This means you can leave Deck Card interactions unset for normal child-card behaviour, then override only the specific deck items that need different tap, hold, or double tap actions.
 
+The Deck Card visual editor lists only these deck-level overrides. The child card's own defaults and configured interactions remain in its child editor.
+
 ## Styling
 
 Deck Card supports shared styling for tabs and per-item styling for child surfaces and spacing.
@@ -497,4 +499,4 @@ The Deck Card editor includes:
 - The selected child's registered card/badge name in the Card tab heading.
 - A transparent-background switch in supported layouts.
 
-The live preview follows the selected deck item while editing. The Cards/Badges type tabs are shown while choosing a child and hidden after a type has been selected.
+The live preview follows and outlines the selected deck item while editing; the thin selection marker is editor-only and never appears on the dashboard. In Wrap layout, a selected child that normally needs more width temporarily expands in the editor preview so its editor and content are not squeezed into the deck column. The Cards/Badges type tabs are shown while choosing a child and hidden after a type has been selected.

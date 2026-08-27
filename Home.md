@@ -15,7 +15,7 @@ See [[Screenshots]] for Area Card, Status Card, Status Badge, Action Card, and D
 | Card | Type | Best for |
 | --- | --- | --- |
 | Area Card | `custom:orbit-area-card` | Area overview cards with status text, main entity, area navigation, side buttons, curved buttons, and a standalone action button. |
-| Status Card | `custom:orbit-status-card` | State summary cards, person cards, and compact icon-only status groups. |
+| Status Card | `custom:orbit-status-card` | Entity, threshold-aware area counts, template state summaries, person cards, and compact mixed-source icon groups. |
 | Action Card | `custom:orbit-action-card` | Compact scene, script, automation, button, camera, and shortcut controls. |
 | Deck Card | `custom:orbit-deck-card` | Group any Lovelace cards into rows, switch between them with tabs, or overlay compact controls on a main card. |
 
@@ -23,11 +23,12 @@ See [[Screenshots]] for Area Card, Status Card, Status Badge, Action Card, and D
 
 | Badge | Type | Best for |
 | --- | --- | --- |
-| Status Badge | `custom:orbit-status-badge` | Entity-compatible badges, area/domain active counts, live template values, and compact Deck Card overlays. |
+| Status Badge | `custom:orbit-status-badge` | Entity-compatible badges, threshold-aware area/domain counts, live template values, and compact Deck Card overlays. |
 
 ## Start Here
 
 - [[Installation]]
+- [[Development Build]]
 - [[Shared Concepts]]
 - [[Area Card]]
 - [[Status Card]]
@@ -46,7 +47,7 @@ See [[Screenshots]] for Area Card, Status Card, Status Badge, Action Card, and D
 type: custom:orbit-area-card
 area: living_room
 area_name: Living Room
-accent_color: blue
+color: blue
 main_entity: light.living_room
 tap_action:
   action: navigate

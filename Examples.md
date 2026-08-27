@@ -12,7 +12,7 @@ See [[Screenshots]] for the full screenshot gallery.
 type: custom:orbit-area-card
 area: lounge
 area_name: Lounge
-accent_color: gold
+color: gold
 main_entity: climate.lounge_heating
 tap_action:
   action: navigate
@@ -31,7 +31,7 @@ type: custom:orbit-area-card
 area: kitchen
 area_name: Kitchen
 main_entity: light.kitchen_lights
-accent_color: light
+color: light
 tap_action:
   action: navigate
   navigation_path: /dashboard-main/kitchen
@@ -65,14 +65,15 @@ curve_button2_hold_action:
 ```yaml
 type: custom:orbit-status-card
 mode: standard
-main_entity: sensor.heating_state
-status_name: Heating
-accent_on_color: red
-accent_off_color: theme
+state_source: entity
+entity: sensor.heating_state
+name: Heating
+color_on: red
+color_off: theme
 tap_action:
   action: navigate
   navigation_path: /dashboard-heating/heating-control
-main_entity_tap_action:
+entity_tap_action:
   action: more-info
 ```
 
@@ -81,14 +82,75 @@ main_entity_tap_action:
 ```yaml
 type: custom:orbit-status-card
 mode: icon_only
-main_entity: sensor.recycle_collection
-main_entity_icon: mdi:recycle
-accent_on_color: green
-accent_off_color: theme
-label_template: >-
-  {{ state_attr('sensor.recycle_collection', 'daysTo') }}
+state_source: template
+icon: mdi:recycle
+color_on: green
+color_off: theme
 state_template: >-
+  {{ state_attr('sensor.recycle_collection', 'daysTo') }}
+active_template: >-
   {{ state_attr('sensor.recycle_collection', 'daysTo') | int < 2 }}
+```
+
+## Status Card: Area Light Count
+
+```yaml
+type: custom:orbit-status-card
+mode: standard
+state_source: area_count
+area:
+  - kitchen
+  - dining_room
+domain: light
+name: Lights on
+color_on: amber
+```
+
+The card defaults to **Current activity** (24-hour logbook with Current/All scope), while the icon defaults to the **Current state** details/control dialog.
+
+## Status Card: High Power Sensors
+
+```yaml
+type: custom:orbit-status-card
+mode: standard
+state_source: area_count
+area: utility_room
+domain: sensor
+device_class: power
+thresholds:
+  power:
+    value: 1000
+    direction: above
+name: High power
+color_on: red
+```
+
+Power values are normalized to watts before comparison, so sensors reported in `kW` can be counted against the same threshold.
+
+## Status Card: Mixed Icon Group
+
+```yaml
+type: custom:orbit-status-card
+mode: icon_only
+wrap: true
+items_per_row: 3
+separate_cards: true
+entities:
+  - state_source: entity
+    entity: sensor.unavailable_entities
+    icon: mdi:alert-circle-outline
+    color_on: red
+  - state_source: area_count
+    area: kitchen
+    domain: light
+    color_on: amber
+  - state_source: template
+    state_template: >-
+      {{ states('sensor.consumer_unit_power') | float(0) | round(0) }}
+    active_template: >-
+      {{ states('sensor.consumer_unit_power') | float(0) > 50 }}
+    icon: mdi:flash
+    color_on: blue
 ```
 
 ## Status Badge: Area Light Count
@@ -96,14 +158,33 @@ state_template: >-
 ```yaml
 type: custom:orbit-status-badge
 state_source: area_count
-area: kitchen
+area:
+  - kitchen
+  - dining_room
 domain: light
 hide:
   - hidden
   - label: maintenance
 ```
 
-Tap uses the built-in **Active entities** dialog by default, with entity details and supported off/close/lock controls.
+Tap uses the built-in **Current state** action by default, opening a dialog with active entity details and supported off/close/lock controls.
+
+## Status Badge: Low Batteries
+
+```yaml
+type: custom:orbit-status-badge
+state_source: area_count
+area:
+  - ground_floor
+  - first_floor
+domain: sensor
+device_class: battery
+threshold: 15
+hide:
+  - hidden
+```
+
+The count uses each device's percentage sensor when available and falls back to its binary low-battery sensor otherwise. Add `low` to `hide` to exclude those binary fallbacks.
 
 ## Status Badge: Live Template
 
@@ -142,15 +223,18 @@ wrap: true
 items_per_row: 6
 separate_cards: true
 entities:
-  - entity: sensor.unavailable_entities
-    main_entity_icon: mdi:alert-circle-outline
-    accent_on_color: red
-  - entity: sensor.number_of_lights_on
-    main_entity_icon: mdi:lightbulb-group
-    accent_on_color: amber
-  - entity: sensor.number_of_doors_open
-    main_entity_icon: mdi:door-open
-    accent_on_color: blue
+  - state_source: entity
+    entity: sensor.unavailable_entities
+    icon: mdi:alert-circle-outline
+    color_on: red
+  - state_source: entity
+    entity: sensor.number_of_lights_on
+    icon: mdi:lightbulb-group
+    color_on: amber
+  - state_source: entity
+    entity: sensor.number_of_doors_open
+    icon: mdi:door-open
+    color_on: blue
 ```
 
 ## Status Card: Person
@@ -158,7 +242,7 @@ entities:
 ```yaml
 type: custom:orbit-status-card
 mode: person
-main_entity: person.andrew
+entity: person.andrew
 tracker_entity: device_tracker.andrew_phone
 eta_entity: sensor.andrew_eta
 battery_entity_1: sensor.andrew_phone_battery
@@ -172,8 +256,8 @@ tap_action:
 ```yaml
 type: custom:orbit-action-card
 main_entity: scene.movie_time
-accent_color: purple
-main_entity_icon: mdi:movie-open
+color: purple
+icon: mdi:movie-open
 ```
 
 ## Action Card: Group
@@ -185,17 +269,17 @@ actions_per_row: 4
 separate_cards: true
 entities:
   - entity: scene.movie_time
-    accent_color: purple
-    main_entity_icon: mdi:movie-open
+    color: purple
+    icon: mdi:movie-open
   - entity: script.good_night
-    accent_color: blue
-    main_entity_icon: mdi:weather-night
+    color: blue
+    icon: mdi:weather-night
   - entity: automation.motion_lights
-    accent_color: amber
-    main_entity_icon: mdi:motion-sensor
+    color: amber
+    icon: mdi:motion-sensor
   - entity: button.restart_router
-    accent_color: red
-    main_entity_icon: mdi:router-wireless-settings
+    color: red
+    icon: mdi:router-wireless-settings
 ```
 
 ## Deck Card: Wrapped Cards
@@ -355,8 +439,8 @@ Leave `width` and `height` unset to keep the child's natural size. Use `fit: cro
 ```yaml
 type: custom:orbit-status-card
 mode: icon_only
-main_entity: sensor.number_of_lights_on
-main_entity_icon: mdi:lightbulb-group
+entity: sensor.number_of_lights_on
+icon: mdi:lightbulb-group
 tap_action:
   action: popup
   popup_title: Lights

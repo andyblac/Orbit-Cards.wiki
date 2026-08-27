@@ -15,7 +15,7 @@ type: custom:orbit-action-card
 ```yaml
 type: custom:orbit-action-card
 main_entity: scene.movie_time
-accent_color: blue
+color: blue
 ```
 
 When a single or grouped Action Card entity is `unavailable`, its normal icon remains visible with a small exclamation badge.
@@ -48,14 +48,14 @@ actions_per_row: 3
 separate_cards: true
 entities:
   - entity: scene.movie_time
-    accent_color: blue
-    main_entity_icon: mdi:movie-open
+    color: blue
+    icon: mdi:movie-open
   - entity: script.good_night
-    accent_color: purple
-    main_entity_icon: mdi:weather-night
+    color: purple
+    icon: mdi:weather-night
   - entity: automation.motion_lights
-    accent_color: amber
-    main_entity_icon: mdi:motion-sensor
+    color: amber
+    icon: mdi:motion-sensor
 ```
 
 Use `separate_cards: true` to add a small gap and make each grouped action read as its own card.
@@ -98,23 +98,38 @@ entities:
 ## Icon Source
 
 ```yaml
-main_entity_icon_source: entity
+icon_source: entity
 ```
 
 Options:
 
 - `entity` uses the entity/domain icon.
-- `custom` uses `main_entity_icon`.
+- `custom` uses `icon`.
+- `template` renders `icon` as a Home Assistant Jinja template.
 
 ```yaml
-main_entity_icon_source: custom
-main_entity_icon: mdi:movie-open
+icon_source: custom
+icon: mdi:movie-open
+```
+
+```yaml
+icon_source: template
+icon: >-
+  {{ 'mdi:script-text-play' if is_state('script.good_night', 'on')
+     else 'mdi:script-text' }}
 ```
 
 For multi-colour SVGs:
 
 ```yaml
-main_entity_icon_svg_color_override: false
+icon_svg_color_override: false
+```
+
+The `color` field also accepts a native Home Assistant Jinja template:
+
+```yaml
+color: >-
+  {{ 'green' if is_state('script.good_night', 'on') else 'blue' }}
 ```
 
 ## Options
@@ -126,10 +141,10 @@ main_entity_icon_svg_color_override: false
 | `wrap` | Grouped mode only. Allows actions to wrap onto additional rows. |
 | `actions_per_row` | Grouped mode only. Number of actions per row. Defaults to `3`. |
 | `separate_cards` | Grouped mode only. Adds spacing and individual item backgrounds. |
-| `accent_color` | Base card/icon colour. Defaults to `theme`. |
-| `main_entity_icon_source` | `entity` or `custom`. |
-| `main_entity_icon` | Optional icon override. |
-| `main_entity_icon_svg_color_override` | YAML-only SVG colour override. |
+| `color` | Base card/icon colour or Jinja template. Defaults to `theme`. |
+| `icon_source` | `entity`, `custom`, or `template`. |
+| `icon` | Optional icon override or icon template. |
+| `icon_svg_color_override` | YAML-only SVG colour override. |
 | `tap_action` | Optional tap action override. Defaults by entity domain. |
 | `hold_action` | Optional hold action override. Defaults to `more-info`. |
 | `double_tap_action` | Optional double tap action override. Defaults to `none`. |

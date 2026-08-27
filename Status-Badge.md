@@ -57,7 +57,7 @@ Entity badges open `more-info` on tap by default. The editor's **Displayed eleme
 
 ## Area Count
 
-Area Count counts active entities of a selected domain in an area:
+Area Count counts active entities of a selected domain in one or more areas:
 
 ```yaml
 type: custom:orbit-status-badge
@@ -68,9 +68,18 @@ domain: light
 
 `state_source: area_count` is required for Area Count badges.
 
-Supported domains include lights, switches, fans, covers, locks, media players, climate entities, and binary sensors.
+Select **Multiple** in the visual editor to combine areas. A single area is stored as a string; multiple areas are stored as a list:
 
-Switches and binary sensors require at least one device-class selection so semantically different entities are not counted together. Select multiple device classes in the editor to combine related types in one count:
+```yaml
+area:
+  - kitchen
+  - dining_room
+domain: light
+```
+
+Supported domains include lights, switches, fans, covers, locks, media players, climate entities, binary sensors, and sensors.
+
+Switches, binary sensors, and sensors require at least one device-class selection so semantically different entities are not counted together. Select multiple device classes in the editor to combine related types in one count:
 
 ```yaml
 # Sockets
@@ -103,6 +112,44 @@ badges:
     domain: light
 ```
 
+### Sensor Thresholds
+
+For numeric `sensor` device classes, the editor provides an Above/Below threshold for each selected class. A sensor is counted as active when its value is above the configured threshold, or at or below it when Below is selected:
+
+```yaml
+state_source: area_count
+area: utility_room
+domain: sensor
+device_class:
+  - power
+  - signal_strength
+thresholds:
+  power:
+    value: 1000
+    direction: above
+  signal_strength:
+    value: -70
+    direction: below
+```
+
+Signal strength uses the clearer Stronger/Weaker labels in the editor; these are stored as `above` and `below`. Power thresholds are stored and compared in watts, with `mW`, `W`, `kW`, `MW`, `GW`, and `TW` sensor values converted automatically. Other numeric classes use the unit reported by Home Assistant.
+
+The default numeric rule is Above `0`, except signal strength, which defaults to Weaker than or equal to `0`. Non-numeric sensor classes such as date, enum, timestamp, and uptime are counted when their state is available rather than by a numeric threshold.
+
+### Battery Thresholds
+
+Selecting the `battery` device class provides a percentage threshold. Battery percentage sensors at or below the threshold are active; the default is `20%`:
+
+```yaml
+state_source: area_count
+area: house
+domain: sensor
+device_class: battery
+threshold: 15
+```
+
+Orbit associates battery entities by Home Assistant device. When a device has a percentage sensor, that sensor is preferred. A binary low-battery sensor is used only when that device has no percentage sensor. This works when `battery` is selected from either the Sensor or Binary sensor domain.
+
 ### Hide Filters
 
 Entities hidden in Home Assistant are excluded from Area Count by default. The editor's **Hide** control can also exclude entities carrying selected Home Assistant labels:
@@ -110,31 +157,38 @@ Entities hidden in Home Assistant are excluded from Area Count by default. The e
 ```yaml
 hide:
   - hidden
+  - low
   - label: maintenance
   - label: diagnostic
 ```
 
-Remove `hidden` in the editor to include Home Assistant-hidden entities. To explicitly apply no hide filters, use:
+For battery counts, `low` excludes binary low-battery fallback sensors. The editor exposes this as **Low sensors** and explains that these fallbacks are only used when a device has no percentage sensor.
+
+Remove `hidden` in the editor to include Home Assistant-hidden entities. Because specifying `hide` replaces the default, include `hidden` explicitly when combining it with `low` or label filters. To apply no hide filters, use:
 
 ```yaml
 hide: []
 ```
 
-### Active Entities Dialog
+### Current State Dialog
 
-Area Count badges open **Active entities** on tap by default:
+Area Count badges use the **Current state** tap action by default. It opens a dialog containing the active entities:
 
 | Light theme | Dark theme |
 | --- | --- |
 | <img src="images/status-badge-active-entities-light.png" alt="Orbit Status Badge Active entities dialog using the light theme" width="360"> | <img src="images/status-badge-active-entities-dark.png" alt="Orbit Status Badge Active entities dialog using the dark theme" width="360"> |
 
+The screenshots show the earlier dialog layout and **Active entities** title. Current development builds add the area line and group turn-off confirmation, and use the localized **Currently {state}** title described below.
+
 The dialog:
 
+- uses a localized **Currently {state}** title based on the active state, or **Current state** when there are no active entities;
 - sorts active entities by their localized display name;
-- shows each entity's current state and how long it has been active;
+- shows each entity's area, current state, and how long it has been active;
 - opens `more-info` when an entity's details are selected;
 - offers individual off, close, or lock controls when supported;
-- offers a group control when at least two entities share the same supported service.
+- offers a group control when at least two entities share the same supported service;
+- asks for confirmation before a group `turn_off` action.
 
 The supported direct controls are lights, switches, fans, media players, and climate entities (`turn_off`), covers (`close_cover`), and locks (`lock`).
 
@@ -165,7 +219,7 @@ The templates have separate jobs:
 2. `active_template` controls active/inactive colour and icon selection.
 3. `name_template` supplies a live Template source for the composed Name picker.
 
-When `active_template` is omitted, numeric zero and common off values are inactive; non-zero numbers and other rendered values are active. The Template name source remains `Not configured` until `name_template` is set.
+When `active_template` is omitted, active detection recognizes numeric zero/non-zero and true/false results, then applies Home Assistant-style domain rules when entity context is available. The Template name source remains `Not configured` until `name_template` is set.
 
 ## Badge Mode Visibility
 
@@ -209,15 +263,27 @@ Badge mode is icon only, so display and name templates are not used.
 
 ## Colours And Icons
 
-The default `State colour` option follows Home Assistant state colours. For an Entity badge, Orbit resolves the entity's exact state, domain, and device class before using Home Assistant's domain and global active/inactive fallbacks. Lights also use their current RGB colour when available.
+The default `State colour` option follows Home Assistant state colours. For an Entity badge, Orbit resolves the entity's exact state, domain, and device class before using Home Assistant's domain and global active/inactive fallbacks. Lights also use their current RGB colour when available. Heading badges use the same native state and device-class colour resolution unless a custom colour is configured.
 
 ```yaml
-accent_on_color: amber
-accent_off_color: grey
+color_on: amber
+color_off: grey
 icon_source: custom
 icon: mdi:door
 icon_on: mdi:door-open
 icon_off: mdi:door-closed
+```
+
+Colour and icon controls also have Template modes:
+
+```yaml
+color_source: template
+color: >-
+  {{ 'red' if is_state('binary_sensor.front_door', 'on') else 'grey' }}
+icon_source: template
+icon: >-
+  {{ 'mdi:door-open' if is_state('binary_sensor.front_door', 'on')
+     else 'mdi:door-closed' }}
 ```
 
 Badge mode uses `card_color` for its background. MDI, bundled `orbit:` icons, and local image/SVG icons are supported. See [[Shared Concepts]] for colour formats and icon paths.
@@ -229,7 +295,7 @@ Default tap actions depend on the state source:
 | State | Default tap action |
 | --- | --- |
 | Entity | `more-info` |
-| Area Count | `active-entities` |
+| Area Count | `Current state` |
 | Template | `none` |
 
 All state types support tap, hold, and double-tap actions:
@@ -244,6 +310,15 @@ double_tap_action:
   action: none
 ```
 
+**Current activity** is also available for any interaction:
+
+```yaml
+hold_action:
+  action: current-activity
+```
+
+It opens Home Assistant's logbook for the previous 24 hours. For Area Count, a **Current/All** selector switches between active matching entities and all entities matched by the configured area, domain, device classes, thresholds, and hide filters. **Current state** remains the default Area Count tap action and provides the details/control dialog.
+
 ## Options
 
 | Option | Description |
@@ -251,8 +326,10 @@ double_tap_action:
 | `display_style` | Omit for Header mode; use `badge` for compact icon-only mode. |
 | `state_source` | `entity`, `area_count`, or `template`. Entity is the default. |
 | `entity` | Header Entity state, or Badge mode icon/colour/name/action context and State visibility source. |
-| `area`, `domain`, `device_class` | Area Count filters. One or more device classes are required for switches and binary sensors; use a string or list. |
-| `hide` | Area Count exclusions. Supports `hidden` and `{ label: label_id }` entries. Hidden entities are excluded by default. |
+| `area`, `domain`, `device_class` | Area Count filters. `area` accepts a string or list. One or more device classes are required for switches, binary sensors, and sensors; use a string or list. |
+| `threshold` | Battery percentage threshold from `0` to `100`. Defaults to `20`. |
+| `thresholds` | Numeric sensor rules keyed by device class, each containing `value` and `direction: above` or `below`. |
+| `hide` | Area Count exclusions. Supports `hidden`, battery fallback `low`, and `{ label: label_id }` entries. Hidden entities are excluded by default. |
 | `state_template` | Native Jinja template for the displayed Template-state value. |
 | `active_template` | Native Jinja template for active styling or Badge mode active visibility. |
 | `inactive_template` | Badge mode native Jinja template for inactive visibility and styling. |
@@ -262,6 +339,7 @@ double_tap_action:
 | `name`, `state_content` | Native name and state-content configuration. |
 | `show_name`, `show_state`, `show_icon`, `show_entity_picture` | Header-mode displayed elements. |
 | `time_format` | Native time formatting option. |
-| `accent_on_color`, `accent_off_color` | Active and inactive icon colours. |
-| `icon_source`, `icon`, `icon_on`, `icon_off` | Default/custom and state-specific icons. |
-| `tap_action`, `hold_action`, `double_tap_action` | Badge interactions. Area Count supports `active-entities`. |
+| `color_source`, `color` | Template colour mode and its Jinja template. |
+| `color_on`, `color_off` | Active and inactive icon colours in Custom mode. |
+| `icon_source`, `icon`, `icon_on`, `icon_off` | Domain/entity, custom, template, and state-specific icons. |
+| `tap_action`, `hold_action`, `double_tap_action` | Badge interactions. Supports `Current state` and `current-activity`. |

@@ -41,6 +41,10 @@ After updating, refresh the browser or reload frontend resources.
 
 Some browsers and Home Assistant apps cache frontend modules aggressively. If changes do not appear immediately, use a hard refresh or clear frontend cache.
 
+## Development Build
+
+To test unreleased changes from the `Dev` branch without replacing the normal release, see [[Development Build]]. The development bundle uses separate `-dev` component types and can run alongside the HACS version.
+
 ## Add To Dashboard
 
 Orbit Cards appear in Home Assistant's card picker:

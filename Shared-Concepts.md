@@ -7,36 +7,45 @@ These behaviours are shared across Orbit Cards.
 Colour fields support Home Assistant theme colours, named colours, CSS colours, and light-derived colours where supported.
 
 ```yaml
-accent_color: theme
-accent_color: blue
-accent_color: amber
-accent_color: "#82b1ff"
-accent_color: rgb(130,177,255)
-accent_color: hsl(216,100%,75%)
+color: theme
+color: blue
+color: amber
+color: "#82b1ff"
+color: rgb(130,177,255)
+color: hsl(216,100%,75%)
 ```
 
 Home Assistant theme variables are also supported:
 
 ```yaml
-accent_color: primary-color
-accent_color: accent-color
-accent_color: state-light-active-color
-accent_color: color-red
-accent_color: google-yellow
+color: primary-color
+color: accent-color
+color: state-light-active-color
+color: color-red
+color: google-yellow
 ```
 
 Short names such as `red` resolve to Home Assistant colour variables where available. Full names such as `primary-color` resolve to the matching CSS variable.
 
 ### Theme Colours In The Editor
 
-The visual editor colour picker has two tabs:
+Single colour fields have three tabs:
 
-- `Color` writes a hex colour.
+- `Picker` writes a hex colour.
 - `Theme` writes a theme colour name.
+- `Template` writes a Home Assistant Jinja template whose result is used as the colour.
 
 Theme colours discovered from the active Home Assistant theme are marked with `T`. Built-in fallback colours are marked with `S`.
 
-The `Theme` tab stores the selected theme colour name, while the `Color` tab stores a hex colour. Opening the `Color` tab from an existing theme colour resolves the current colour preview to hex so you can fine-tune it with Home Assistant's native colour picker.
+The `Theme` tab stores the selected theme colour name, while `Picker` stores a hex colour. Opening `Picker` from an existing theme colour resolves the current preview to hex so you can fine-tune it with Home Assistant's native colour picker.
+
+Active/inactive colour pairs have **Custom** and **Template** modes. Custom stores `color_on` and `color_off` (or the matching prefixed keys). Template mode stores `color_source: template` and a Jinja template in `color`. Prefixed controls use the same pattern, such as `button1_color_source` and `button1_color`.
+
+```yaml
+color_source: template
+color: >-
+  {{ 'red' if is_state('binary_sensor.front_door', 'on') else 'grey' }}
+```
 
 #### Theme Picker
 
@@ -72,12 +81,25 @@ The `Theme` tab stores the selected theme colour name, while the `Color` tab sto
   </tr>
 </table>
 
+#### Template Editor
+
+<table>
+  <tr>
+    <th>Light theme</th>
+    <th>Dark theme</th>
+  </tr>
+  <tr>
+    <td valign="top"><img src="images/color-template-field-light.png" alt="Template colour editor in light theme" width="420"></td>
+    <td valign="top"><img src="images/color-template-field-dark.png" alt="Template colour editor in dark theme" width="420"></td>
+  </tr>
+</table>
+
 ### Light Colour
 
 Area Card also supports:
 
 ```yaml
-accent_color: light
+color: light
 ```
 
 When used with a light entity, the card uses the light's current colour when available.
@@ -90,7 +112,7 @@ Plain text:
 
 ```yaml
 area_name: Living Room
-status_name: Heating
+name: Heating
 ```
 
 Composed names:
@@ -101,7 +123,7 @@ area_name:
   - type: text
     text: Lights
 
-status_name:
+name:
   - type: entity
 ```
 
@@ -109,27 +131,28 @@ Supported composed parts include:
 
 - `area`
 - `device`
+- `device_class` for Status Card Area Count names
 - `entity`
 - `floor`
 - custom text
 
-Area Card defaults the editor name picker to `Area` when an area is configured. Status Card defaults it to `Entity` when a main entity is configured.
+Area Card uses `area_name` and defaults the editor name picker to `Area` when an area is configured. Status Card uses the native `name` key and defaults its name picker to `Entity` when an entity is configured. Status Card also supports `name_template` for a live rendered name.
 
 ## Icons
 
 Use Material Design Icons:
 
 ```yaml
-main_entity_icon: mdi:sofa
+icon: mdi:sofa
 ```
 
 Use local SVG or image files:
 
 ```yaml
-main_entity_icon: motion_detected.svg
-main_entity_icon: /local/icons/motion_detected.svg
-main_entity_icon: local:motion_detected.svg
-main_entity_icon: orbit:shower_on.svg
+icon: motion_detected.svg
+icon: /local/icons/motion_detected.svg
+icon: local:motion_detected.svg
+icon: orbit:shower_on.svg
 ```
 
 Short filenames are resolved from `/local/icons/`.
@@ -137,9 +160,9 @@ Short filenames are resolved from `/local/icons/`.
 Bundled Orbit icons use the `orbit:` prefix:
 
 ```yaml
-main_entity_icon: orbit:fan.svg
-main_entity_icon: orbit:motion_detected.svg
-main_entity_icon: orbit:shower_on.svg
+icon: orbit:fan.svg
+icon: orbit:motion_detected.svg
+icon: orbit:shower_on.svg
 ```
 
 With HACS, bundled icons are served from:
@@ -154,6 +177,15 @@ The visual editor icon picker has two tabs:
 
 - `Icons` searches Home Assistant Material Design Icons.
 - `Files` searches bundled Orbit icons and local icon files.
+
+Icon source controls offer Entity/Area/Domain where applicable, plus **Custom** and **Template**. Template mode stores `icon_source: template` and a Jinja template directly in `icon`; it may render an MDI name, an `orbit:` icon, or a supported image path.
+
+```yaml
+icon_source: template
+icon: >-
+  {{ 'mdi:door-open' if is_state('binary_sensor.front_door', 'on')
+     else 'mdi:door-closed' }}
+```
 
 <table>
   <tr>
@@ -209,7 +241,7 @@ Rich manifest:
 Inline SVG icons use the configured card/icon colour by default. To preserve a multi-colour SVG's own colours, set the matching override to `false`.
 
 ```yaml
-main_entity_icon_svg_color_override: false
+icon_svg_color_override: false
 button1_icon_svg_color_override: false
 curve_button1_icon_svg_color_override: false
 ```
@@ -226,6 +258,14 @@ tap_action:
 ```yaml
 tap_action:
   action: more-info
+```
+
+To open a different entity explicitly, set `entity` on the action. `entity_id` is also accepted for compatibility; the visual editor preserves the target and normalizes it to `entity`:
+
+```yaml
+tap_action:
+  action: more-info
+  entity: sensor.consumer_unit_power
 ```
 
 ```yaml

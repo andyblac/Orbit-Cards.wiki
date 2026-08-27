@@ -67,7 +67,7 @@ Orbit Cards recolour inline SVG icons by default.
 To preserve a multi-colour SVG, set the matching override to `false`:
 
 ```yaml
-main_entity_icon_svg_color_override: false
+icon_svg_color_override: false
 button1_icon_svg_color_override: false
 curve_button1_icon_svg_color_override: false
 ```

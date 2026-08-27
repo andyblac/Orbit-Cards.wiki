@@ -1,6 +1,6 @@
 # Status Card
 
-Status Card shows entity state in a visual summary card.
+Status Card shows entity, area-count, or template state in a visual summary card.
 
 | Light theme | Dark theme |
 | --- | --- |
@@ -15,58 +15,139 @@ type: custom:orbit-status-card
 | Mode | Use for |
 | --- | --- |
 | `standard` | Wide status summary card with name, icon, and status text. |
-| `icon_only` | Compact square icon card with optional numeric badge. |
+| `icon_only` | Compact square icon card with an optional state/count badge. |
 | `person` | Person card with picture, tracker status, zone badge, ETA, and battery badges. |
 
-Unavailable main entities, grouped Icon only entities, and Person-mode status entities keep their normal icon and show a small exclamation badge.
+Standard and Icon only modes support **Entity**, **Area Count**, and **Template** state types. Person mode uses an Entity state.
+
+Unavailable Entity states keep their normal icon and show a small exclamation badge.
 
 ## Standard Mode
+
+### Entity State
+
+Entity is the default state type:
 
 ```yaml
 type: custom:orbit-status-card
 mode: standard
-main_entity: sensor.heating_state
-status_name: Heating
-accent_on_color: red
-accent_off_color: theme
+state_source: entity
+entity: sensor.heating_state
+name: Heating
+color_on: red
+color_off: theme
 tap_action:
   action: navigate
   navigation_path: /dashboard-heating/heating-control
-main_entity_tap_action:
+entity_tap_action:
   action: more-info
 ```
 
-Standard mode uses:
+Standard Entity state displays the entity state beneath the configured or resolved name. New visual-editor configs store `state_source: entity` explicitly; omitting it remains compatible and resolves to Entity.
 
-1. `status_name` when set
-2. Otherwise the entity friendly name
-3. `label_template` when set for the displayed status
-4. Otherwise the entity `label` attribute when available
-5. Otherwise the formatted entity state
+Name priority is:
 
-Colour priority:
+1. `name_template` when configured
+2. `name` when configured
+3. Entity friendly name
+4. Entity id
+5. `Status`
 
-1. `accent_on_color` / `accent_off_color`
-2. Entity `color` attribute
+Colour priority is:
+
+1. `color_on` / `color_off`, or a colour template
+2. Entity colour where available
 3. Theme fallback
 
+### Area Count State
+
+Area Count shows how many active entities from a selected domain are in one or more areas:
+
+```yaml
+type: custom:orbit-status-card
+mode: standard
+state_source: area_count
+area:
+  - kitchen
+  - dining_room
+domain: light
+name: Lights on
+color_on: amber
+color_off: theme
+```
+
+The count is active when it is greater than zero.
+
+Switch, binary-sensor, and sensor counts require one or more `device_class` values. The same battery and numeric-sensor thresholds and `hide` filters used by Status Badge are supported:
+
+```yaml
+state_source: area_count
+area: kitchen
+domain: binary_sensor
+device_class:
+  - motion
+  - occupancy
+hide:
+  - hidden
+  - label: maintenance
+```
+
+See [[Status Badge#Sensor Thresholds]], [[Status Badge#Battery Thresholds]], and [[Status Badge#Hide Filters]] for the shared Area Count rules and YAML.
+
+Area Count uses the selected domain as its default icon source. When no name is configured, Status Card uses the selected device-class name, or the domain name when no device class is required.
+
+The card defaults to **Current activity**, while the icon defaults to **Current state**. Current activity shows a 24-hour Home Assistant logbook and can switch between currently active matches and all matching entities. Current state shows active entity areas, states, durations, supported individual/group controls, and confirmation before a group turn-off.
+
+### Template State
+
+Template state displays the rendered `state_template` value:
+
+```yaml
+type: custom:orbit-status-card
+mode: standard
+state_source: template
+name: Net power
+state_template: >-
+  {{ (states('sensor.consumer_unit_power') | float(0)
+      - states('sensor.boiler_power') | float(0)) | round(2) }} kW
+label_template: >-
+  {{ 'High usage' if states('sensor.consumer_unit_power') | float(0) > 50
+     else 'Normal usage' }}
+active_template: >-
+  {{ states('sensor.consumer_unit_power') | float(0) > 50 }}
+inactive_template: >-
+  {{ states('sensor.consumer_unit_power') | float(0) <= 50 }}
+icon_source: custom
+icon: mdi:transmission-tower
+```
+
+`state_template` supplies the rendered state and is also the active-state fallback. `label_template` optionally replaces the displayed status text without changing the rendered state used for active detection. `active_template` and `inactive_template` take priority for active/inactive colours and icons.
+
+Template active detection recognizes numeric zero/non-zero and true/false values, then applies Home Assistant-style domain rules when an optional `entity` supplies context. For example, a cover is inactive when closed, a lock when locked, and a person when `not_home`.
+
+Template state does not require an entity. Referenced entities are tracked automatically through Home Assistant's native Jinja renderer.
+
+An optional `entity` supplies template context, native icon/name and action context. If no State or Label template is configured, Template state falls back to that entity's formatted state or `label` attribute.
+
 ## Icon Only Mode
+
+A single Icon only card can use any supported state type:
 
 ```yaml
 type: custom:orbit-status-card
 mode: icon_only
-main_entity: sensor.number_of_lights_on
-accent_on_color: amber
-accent_off_color: theme
-tap_action:
-  action: more-info
+state_source: entity
+entity: sensor.number_of_lights_on
+icon: mdi:lightbulb-group
+color_on: amber
+color_off: theme
 ```
 
-Icon only mode shows a compact square card. The badge is hidden when the displayed label is numeric `0`.
+Icon only mode shows the state or count in a compact badge. Numeric `0` is hidden.
 
 ## Icon Only Group
 
-Use `entities` to place multiple Icon only items inside one Orbit Status Card.
+Use `entities` to place multiple Icon only items inside one Status Card. Each item owns its state-source configuration, so Entity, Area Count, and Template items can be mixed in the same group:
 
 ```yaml
 type: custom:orbit-status-card
@@ -75,26 +156,46 @@ wrap: true
 items_per_row: 3
 separate_cards: false
 entities:
-  - entity: sensor.number_of_lights_on
-    accent_on_color: amber
-    main_entity_icon: mdi:lightbulb-group
-    main_entity_tap_action:
+  - state_source: entity
+    entity: sensor.unavailable_entities
+    icon: mdi:alert-circle-outline
+    color_on: red
+
+  - state_source: area_count
+    area: kitchen
+    domain: light
+    color_on: amber
+
+  - state_source: template
+    state_template: >-
+      {{ states('sensor.consumer_unit_power') | float(0) | round(0) }}
+    active_template: >-
+      {{ states('sensor.consumer_unit_power') | float(0) > 50 }}
+    icon: mdi:flash
+    color_on: blue
+```
+
+Use `separate_cards: true` to add spacing and give each grouped item its own card surface.
+
+When an Icon only group is edited, Area Count settings are stored on the individual `entities` item rather than on the group root.
+
+Each item can also keep its own interactions, including advanced popup actions:
+
+```yaml
+entities:
+  - state_source: entity
+    entity: sensor.number_of_lights_on
+    color_on: amber
+    icon: mdi:lightbulb-group
+    entity_tap_action:
       action: popup
       popup_title: Lights
       popup_content:
         type: tile
         entity: light.living_room
-
-  - entity: sensor.number_of_doors_open
-    accent_on_color: blue
-    main_entity_icon: mdi:door-open
-
-  - entity: sensor.unavailable_entities
-    accent_on_color: red
-    main_entity_icon: mdi:alert-circle-outline
 ```
 
-Use `separate_cards: true` when you want each item to read as its own small card:
+Template items can be displayed as separate collection-day cards:
 
 ```yaml
 type: custom:orbit-status-card
@@ -103,14 +204,16 @@ wrap: true
 items_per_row: 3
 separate_cards: true
 entities:
-  - entity: sensor.recycle_collection
-    accent_on_color: blue
+  - state_source: template
+    entity: sensor.recycle_collection
+    color_on: blue
     label_template: >-
       {{ state_attr('sensor.recycle_collection', 'daysTo') }}
     state_template: >-
       {{ state_attr('sensor.recycle_collection', 'daysTo') | int < 2 }}
-  - entity: sensor.rubbish_collection
-    accent_on_color: green
+  - state_source: template
+    entity: sensor.rubbish_collection
+    color_on: green
     label_template: >-
       {{ state_attr('sensor.rubbish_collection', 'daysTo') }}
     state_template: >-
@@ -122,129 +225,147 @@ entities:
 ```yaml
 type: custom:orbit-status-card
 mode: person
-main_entity: person.andrew
+entity: person.andrew
 tracker_entity: device_tracker.andrew_phone
 eta_entity: sensor.andrew_eta
 battery_entity_1: sensor.andrew_phone_battery
 battery_entity_2: sensor.andrew_watch_battery
 tap_action:
   action: more-info
-main_entity_tap_action:
+entity_tap_action:
   action: none
 ```
 
 Person mode uses:
 
-- `main_entity` as the person entity
+- `entity` as the person entity
 - Person entity picture as the main image
 - Entity icon fallback when no picture is available
 - `tracker_entity` for location/status
 - `eta_entity` appended when the tracker is not `home`
 - A zone badge based on the active Home Assistant zone
 - Up to two battery badges
+- `name` or `name_template` to override the card name
+- `state_template` to override active/inactive detection
 
 Battery badge taps always open `more-info` for the battery entity.
 
 ## Templates
 
-`state_template` controls ON/OFF detection.
+Status Card uses Home Assistant's native Jinja renderer and updates automatically when referenced entities change.
 
-`label_template` controls the displayed text or badge value.
+| State type | Template behaviour |
+| --- | --- |
+| Entity | Native entity state and Home Assistant active rules. `name_template` controls the card name. |
+| Area Count | Templates are not used; the count and active state come from the matching area entities. |
+| Template | `state_template` supplies state and fallback active detection; `label_template` can replace displayed text; `active_template` and `inactive_template` take priority. `name_template` controls the card name. |
+| Person | `state_template` controls active/inactive detection. `name_template` controls the card name. |
 
-```yaml
-type: custom:orbit-status-card
-mode: icon_only
-main_entity: sensor.recycle_collection
-state_template: >-
-  {{ state_attr('sensor.recycle_collection', 'daysTo') | int < 2 }}
-label_template: >-
-  {{ state_attr('sensor.recycle_collection', 'daysTo') }}
-accent_on_color: green
-accent_off_color: theme
-```
+New templates should include Jinja delimiters. Legacy bare expressions are migrated when the card is loaded in the visual editor.
 
-These fields use Home Assistant's native Jinja renderer and update automatically when referenced entities change. New templates should include Jinja delimiters. Legacy bare expressions are migrated when the card is loaded in the visual editor.
-
-For Icon only mode, numeric `0` is OFF and values greater than `0` are ON unless `state_template` overrides detection.
-
-Common safe/normal states are treated as OFF, including:
-
-- `off`
-- `disarmed`
-- `closed`
-- `locked`
-- `clear`
-- `normal`
-- `home`
-- `online`
-- `connected`
+Status Card uses Home Assistant-style domain rules for template state where entity context exists, with sensible generic handling for numeric and boolean results.
 
 ## Interactions
 
-Status Card supports:
+Status Card supports card and icon interactions:
+
+| Mode/source | Default card tap | Default icon tap |
+| --- | --- | --- |
+| Standard Entity | `navigate` | `more-info` |
+| Icon only Entity | `more-info` | Same as card |
+| Person | `more-info` | Same as card |
+| Template | `more-info` | Same as card |
+| Area Count | `current-activity` | `Current state` |
 
 ```yaml
 tap_action:
   action: more-info
-
 hold_action:
   action: none
-
 double_tap_action:
   action: none
-```
 
-Icon/main entity actions:
-
-```yaml
-main_entity_tap_action:
+entity_tap_action:
   action: more-info
-
-main_entity_hold_action:
+entity_hold_action:
   action: none
-
-main_entity_double_tap_action:
+entity_double_tap_action:
   action: none
 ```
 
 Grouped `entities` items support the same action keys inside each item.
+
+For Area Count, the card defaults to **Current activity** and the icon defaults to **Current state**. Grouped items use the selected item's entities. Both custom actions are available for tap, hold, and double-tap interactions:
+
+```yaml
+tap_action:
+  action: current-activity
+entity_tap_action:
+  action: Current state
+```
+
+Current activity embeds Home Assistant's logbook for the previous 24 hours. Its **Current/All** scope selector switches between active matching entities and every entity matched by the Area Count filters.
 
 ## Options
 
 | Option | Description |
 | --- | --- |
 | `mode` | `standard`, `icon_only`, or `person`. Defaults to `standard`. |
-| `main_entity` | Required. Standard/Icon only use it as the status entity. Person mode uses it as the person entity. |
-| `entities` | Icon only mode only. Optional grouped status item list. |
+| `state_source` | `entity`, `area_count`, or `template`. Entity is the default. Standard and Icon only modes only. |
+| `entity` | Entity state source entity. Person mode uses it as the person entity. Template state can optionally use it for native icon, name fallback, and action context. |
+| `area` | Area Count area id or list of area ids. |
+| `domain` | Area Count entity domain. |
+| `device_class` | Area Count device-class filter. Required for switch, binary-sensor, and sensor domains; accepts a string or list. |
+| `threshold` | Area Count battery percentage threshold. Defaults to `20`. |
+| `thresholds` | Area Count numeric sensor rules keyed by device class. |
+| `hide` | Area Count exclusions. Supports `hidden`, battery fallback `low`, and `{ label: label_id }` entries. |
+| `name` | Optional plain text or composed card name. |
+| `name_template` | Native Jinja template for the displayed card name. |
+| `state_template` | Template-state rendered state and fallback active detection; Person-mode active-state override. |
+| `label_template` | Template-state displayed status override. |
+| `active_template` | Template-state active condition. |
+| `inactive_template` | Template-state inactive condition. |
+| `entities` | Icon only mode only. Optional grouped status-item list; each item can use its own state source. |
 | `wrap` | Icon only group only. Allows grouped items to wrap onto additional rows. |
 | `items_per_row` | Icon only group only. Number of items per row when wrapping. Defaults to `3`. |
 | `separate_cards` | Icon only group only. Adds spacing and individual card backgrounds. |
-| `status_name` | Optional plain text or composed card name. |
 | `tracker_entity` | Person mode only. Tracker used for location/status. |
 | `eta_entity` | Person mode only. Optional ETA entity. |
 | `battery_entity_1` | Person mode only. First battery badge. |
 | `battery_entity_2` | Person mode only. Second battery badge. |
-| `state_template` | Standard/Icon only. Template for ON/OFF detection. |
-| `label_template` | Standard/Icon only. Template for displayed text/badge. |
-| `accent_on_color` | ON colour override. |
-| `accent_off_color` | OFF colour override. |
-| `main_entity_icon_source` | `entity` or `custom`. |
-| `main_entity_icon` | Icon override. |
-| `main_entity_icon_on` | Icon used when ON. |
-| `main_entity_icon_off` | Icon used when OFF. |
+| `color_source` | `custom` or `template`. Template mode renders `color`. |
+| `color` | Jinja colour template when `color_source: template`. |
+| `color_on` | Active colour override in Custom mode. |
+| `color_off` | Inactive colour override in Custom mode. |
+| `icon_source` | `entity`, `custom`, or `template`; Area Count also supports `domain` and uses it by default. |
+| `icon` | Base custom icon or Jinja icon template. |
+| `icon_on` | Custom icon used when active. |
+| `icon_off` | Custom icon used when inactive. |
+| `icon_svg_color_override` | YAML-only base SVG colour override. |
+| `icon_on_svg_color_override` | YAML-only active SVG colour override. |
+| `icon_off_svg_color_override` | YAML-only inactive SVG colour override. |
 | `tap_action` | Card tap action. |
 | `hold_action` | Card hold action. |
-| `double_tap_action` | Card double tap action. |
-| `main_entity_tap_action` | Main icon/entity tap action. |
-| `main_entity_hold_action` | Main icon/entity hold action. |
-| `main_entity_double_tap_action` | Main icon/entity double tap action. |
+| `double_tap_action` | Card double-tap action. |
+| `entity_tap_action` | Icon tap action. |
+| `entity_hold_action` | Icon hold action. |
+| `entity_double_tap_action` | Icon double-tap action. |
 
-## Picker Filters
+See [[Shared Concepts#Colours]] and [[Shared Concepts#Icons]] for colour and icon template examples.
 
-The Status Card editor includes quick filters for main entity pickers:
+## Visual Editor
 
-- All
-- Binary Sensors
-- Sensors
+The Status Card editor provides:
 
-`All` keeps the picker unrestricted.
+- Native mode and action selectors
+- Entity, Area Count, and Template state types in Standard and Icon only modes
+- Single or multiple area selection for Area Count
+- Device-class, sensor-threshold, battery-threshold, and Hide filters
+- Active and inactive templates for Template state
+- State and Label templates for Template state
+- Custom or Jinja-template colour and icon modes
+- Native template error reporting
+- A composed or templated Name picker
+- Add, duplicate, remove, and reorder controls for Icon only groups
+- A thin preview outline around the selected Icon only group item, visible only in the card editor
+- Quick filters for Entity pickers: All, Binary Sensors, and Sensors

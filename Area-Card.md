@@ -23,7 +23,7 @@ type: custom:orbit-area-card
 type: custom:orbit-area-card
 area_name: Living Room
 area: living_room
-accent_color: blue
+color: blue
 main_entity: light.living_room
 tap_action:
   action: navigate
@@ -41,14 +41,14 @@ type: custom:orbit-area-card
 area_name: Living Room
 area: living_room
 
-accent_color: theme
+color: theme
 status_color: green
 
 main_entity: light.living_room
-main_entity_icon_source: custom
-main_entity_icon: mdi:sofa
-main_entity_icon_on: mdi:lightbulb-on
-main_entity_icon_off: mdi:lightbulb
+icon_source: custom
+icon: mdi:sofa
+icon_on: mdi:lightbulb-on
+icon_off: mdi:lightbulb
 
 tap_action:
   action: navigate
@@ -76,8 +76,8 @@ status3_icon: mdi:motion-sensor
 
 button1: light.floor_lamp
 button1_icon: mdi:floor-lamp
-button1_on_color: amber
-button1_off_color: theme
+button1_color_on: amber
+button1_color_off: theme
 button1_tap_action:
   action: toggle
 
@@ -90,8 +90,8 @@ curve_buttons_lock_position: true
 
 curve_button1: scene.movie_time
 curve_button1_icon: mdi:movie-open
-curve_button1_on_color: amber
-curve_button1_off_color: theme
+curve_button1_color_on: amber
+curve_button1_color_off: theme
 curve_button1_tap_action:
   action: call-service
   service: scene.turn_on
@@ -142,12 +142,19 @@ main_entity: light.living_room
 
 The main entity drives the large icon, main icon colour, and main icon interactions.
 
+Its optional `state_template` overrides active/inactive detection. Template results use numeric/boolean handling followed by Home Assistant's native domain rules:
+
+```yaml
+state_template: >-
+  {{ states('sensor.living_room_power') | float(0) > 50 }}
+```
+
 If the main entity, a side button entity, or a curved button entity is `unavailable`, its normal icon remains visible with a small exclamation badge.
 
 ## Main Icon Source
 
 ```yaml
-main_entity_icon_source: area
+icon_source: area
 ```
 
 Options:
@@ -155,19 +162,29 @@ Options:
 - `area` uses the selected Home Assistant area icon.
 - `entity` uses the main entity icon.
 - `custom` uses the configured icon fields.
+- `template` renders the icon from a Home Assistant Jinja template.
 
 When unset, the card defaults to:
 
 1. `area` when an area is configured
 2. `entity` when a main entity is configured
-3. `custom` otherwise
+3. the Area fallback icon (`mdi:sofa`) otherwise
 
 Custom icon fields:
 
 ```yaml
-main_entity_icon: mdi:sofa
-main_entity_icon_on: mdi:lightbulb-on
-main_entity_icon_off: mdi:lightbulb
+icon: mdi:sofa
+icon_on: mdi:lightbulb-on
+icon_off: mdi:lightbulb
+```
+
+Template icon:
+
+```yaml
+icon_source: template
+icon: >-
+  {{ 'mdi:lightbulb-on' if is_state('light.living_room', 'on')
+     else 'mdi:lightbulb' }}
 ```
 
 ## Card Interactions
@@ -235,6 +252,8 @@ status1_icon: mdi:thermometer
 status1_decimal_places: 1
 ```
 
+Set `status1_icon_source: template` (or the matching status number) to render `status1_icon` as a Jinja icon template.
+
 `status_separator` defaults to `|`. Spaces are added automatically in the rendered card.
 
 ## Side Buttons
@@ -260,9 +279,19 @@ button1_icon_off: mdi:lightbulb
 Button colour options:
 
 ```yaml
-button1_on_color: amber
-button1_off_color: theme
+button1_color_on: amber
+button1_color_off: theme
 ```
+
+For one rendered colour instead of separate active/inactive colours:
+
+```yaml
+button1_color_source: template
+button1_color: >-
+  {{ 'amber' if is_state('light.floor_lamp', 'on') else 'grey' }}
+```
+
+Buttons also accept `button1_icon_source: template`, with the Jinja template stored in `button1_icon`, and `button1_state_template` for active/inactive detection.
 
 Button interactions:
 
@@ -314,9 +343,11 @@ curve_button1_icon_off: mdi:movie-open-outline
 Curved button colour options:
 
 ```yaml
-curve_button1_on_color: amber
-curve_button1_off_color: theme
+curve_button1_color_on: amber
+curve_button1_color_off: theme
 ```
+
+Curved buttons use the same template pattern through `curve_button1_color_source`, `curve_button1_color`, `curve_button1_icon_source`, `curve_button1_icon`, and `curve_button1_state_template`.
 
 Curved button interactions:
 
@@ -345,9 +376,11 @@ The standalone action button uses the same entity/icon/colour/action pattern as 
 action_button: script.room_shortcut
 action_button_icon_source: custom
 action_button_icon: mdi:dots-horizontal-circle
-action_button_on_color: amber
-action_button_off_color: theme
+action_button_color_on: amber
+action_button_color_off: theme
 ```
+
+The Action button supports the same colour, icon, and state template modes using the `action_button_` prefix.
 
 Interactions:
 

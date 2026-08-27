@@ -2,6 +2,7 @@
 
 - [[Home]]
 - [[Installation]]
+- [[Development Build]]
 - [[Shared Concepts]]
 - [[Area Card]]
 - [[Status Card]]
