@@ -217,6 +217,16 @@ In Template state, `state_template` supplies the rendered state and fallback act
 
 Grouped Icon only Status Cards store an explicit `state_source`, Area Count filters, presentation, templates, and interactions on each item, allowing Entity, Area Count, and Template items in one group.
 
+## New Status Features In 1.2
+
+Area Count, **Current activity**, and **Current state** are new in the Orbit Cards 1.2 development line. They were not available in version 1.1.
+
+Area Count adds area/domain status aggregation to Status Card and Status Badge. It supports one, multiple, or all current Home Assistant areas, device-class filters, numeric and battery thresholds, Hide filters, and an Unavailable domain.
+
+**Current activity** opens Home Assistant's logbook with the previous 24 hours selected initially. A date/time range picker can browse another period. Area Count also provides a **Current/All** selector, and entity membership continues updating while the dialog is open.
+
+**Current state** opens the new Area Count details and control dialog. It provides contextual state or threshold titles, area and duration information, associated live power where available, supported individual and group controls, grouped unavailable devices, and confirmation before turning off multiple entities.
+
 ## Native Template Migration
 
 Area Card button state templates and Status Card templates use Home Assistant's native Jinja renderer.

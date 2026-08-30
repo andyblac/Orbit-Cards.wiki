@@ -20,7 +20,7 @@ type: custom:orbit-status-card
 
 Standard and Icon only modes support **Entity**, **Area Count**, and **Template** state types. Person mode uses an Entity state.
 
-Unavailable Entity states keep their normal icon and show a small exclamation badge.
+Unavailable or missing configured Entity states keep their normal icon and show a small exclamation badge. The tooltip distinguishes **Unavailable** from **Entity not found**.
 
 ## Standard Mode
 
@@ -43,7 +43,7 @@ entity_tap_action:
   action: more-info
 ```
 
-Standard Entity state displays the entity state beneath the configured or resolved name. New visual-editor configs store `state_source: entity` explicitly; omitting it remains compatible and resolves to Entity.
+Standard Entity state displays Home Assistant's friendly formatted entity state beneath the configured or resolved name, including native device-class and unit formatting. New visual-editor configs store `state_source: entity` explicitly; omitting it remains compatible and resolves to Entity.
 
 Name priority is:
 
@@ -62,6 +62,8 @@ Colour priority is:
 ### Area Count State
 
 Area Count shows how many active entities from a selected domain are in one or more areas:
+
+Area Count is new in the Orbit Cards 1.2 development line and was not available in version 1.1.
 
 ```yaml
 type: custom:orbit-status-card
@@ -96,7 +98,9 @@ See [[Status Badge#Sensor Thresholds]], [[Status Badge#Battery Thresholds]], and
 
 Area Count uses the selected domain as its default icon source. When no name is configured, Status Card uses the selected device-class name, or the domain name when no device class is required.
 
-The card defaults to **Current activity**, while the icon defaults to **Current state**. Current activity shows a 24-hour Home Assistant logbook and can switch between currently active matches and all matching entities. Current state shows active entity areas, states, durations, supported individual/group controls, and confirmation before a group turn-off.
+The card defaults to **Current activity**, while the icon defaults to **Current state**. Current activity initially shows a 24-hour Home Assistant logbook, supports another date/time range, and can switch between currently active matches and all matching entities. Current state shows active entity areas, friendly states, durations, associated live power where available, supported individual/group controls, and confirmation before a group turn-off.
+
+The Area selector also offers **All**, which stores every current area id in the `area` list. Selecting the **Unavailable** domain counts unavailable entities without requiring device classes or thresholds. Its Current state dialog groups multiple unavailable entities from the same device and links grouped rows to the Home Assistant device page.
 
 ### Template State
 
@@ -304,7 +308,9 @@ entity_tap_action:
   action: Current state
 ```
 
-Current activity embeds Home Assistant's logbook for the previous 24 hours. Its **Current/All** scope selector switches between active matching entities and every entity matched by the Area Count filters.
+Current activity initially shows the previous 24 hours in Home Assistant's logbook. Its date/time range picker can browse another period, and its **Current/All** scope selector switches between active matching entities and every entity matched by the Area Count filters. Entity membership and activity remain live while the dialog is open.
+
+Current state uses friendly Home Assistant state formatting, describes a single numeric or battery threshold in its title, and shows associated live power for controllable entities when a matching power sensor can be resolved. Both status dialogs adapt to narrow mobile screens.
 
 ## Options
 
@@ -314,8 +320,8 @@ Current activity embeds Home Assistant's logbook for the previous 24 hours. Its 
 | `state_source` | `entity`, `area_count`, or `template`. Entity is the default. Standard and Icon only modes only. |
 | `entity` | Entity state source entity. Person mode uses it as the person entity. Template state can optionally use it for native icon, name fallback, and action context. |
 | `area` | Area Count area id or list of area ids. |
-| `domain` | Area Count entity domain. |
-| `device_class` | Area Count device-class filter. Required for switch, binary-sensor, and sensor domains; accepts a string or list. |
+| `domain` | Area Count entity domain, including `unavailable`. |
+| `device_class` | Area Count device-class filter. Required for switch, binary-sensor, and sensor domains; accepts a string or list. Not used by the Unavailable domain. |
 | `threshold` | Area Count battery percentage threshold. Defaults to `20`. |
 | `thresholds` | Area Count numeric sensor rules keyed by device class. |
 | `hide` | Area Count exclusions. Supports `hidden`, battery fallback `low`, and `{ label: label_id }` entries. |
@@ -359,7 +365,7 @@ The Status Card editor provides:
 
 - Native mode and action selectors
 - Entity, Area Count, and Template state types in Standard and Icon only modes
-- Single or multiple area selection for Area Count
+- Single, Multiple, or All area selection for Area Count
 - Device-class, sensor-threshold, battery-threshold, and Hide filters
 - Active and inactive templates for Template state
 - State and Label templates for Template state

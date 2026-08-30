@@ -18,7 +18,7 @@ main_entity: scene.movie_time
 color: blue
 ```
 
-When a single or grouped Action Card entity is `unavailable`, its normal icon remains visible with a small exclamation badge.
+When a single or grouped Action Card entity is `unavailable` or cannot be found, its normal icon remains visible with a small exclamation badge. The tooltip distinguishes **Unavailable** from **Entity not found**.
 
 ## Default Tap Actions
 

@@ -78,6 +78,10 @@ In Home Assistant's add-card picker, clicking a card preview should add the card
 
 If preview clicks behave oddly, refresh the frontend resources and make sure only one copy of `orbit-cards.js` is registered.
 
+## Entity Not Found Warning
+
+An exclamation badge labelled **Entity not found** means the configured entity id is not present in Home Assistant. Check for a renamed, removed, or mistyped entity in the card configuration. **Unavailable** is different: Home Assistant still knows the entity, but its current state is `unavailable`.
+
 ## Deck Card Child Editor Does Not Show
 
 Deck Card asks Home Assistant for the selected child card's editor.

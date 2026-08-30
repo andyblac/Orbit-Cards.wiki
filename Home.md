@@ -15,7 +15,7 @@ See [[Screenshots]] for Area Card, Status Card, Status Badge, Action Card, and D
 | Card | Type | Best for |
 | --- | --- | --- |
 | Area Card | `custom:orbit-area-card` | Area overview cards with status text, main entity, area navigation, side buttons, curved buttons, and a standalone action button. |
-| Status Card | `custom:orbit-status-card` | Entity, threshold-aware area counts, template state summaries, person cards, and compact mixed-source icon groups. |
+| Status Card | `custom:orbit-status-card` | Entity, threshold-aware and unavailable area counts, template state summaries, person cards, and compact mixed-source icon groups. |
 | Action Card | `custom:orbit-action-card` | Compact scene, script, automation, button, camera, and shortcut controls. |
 | Deck Card | `custom:orbit-deck-card` | Group any Lovelace cards into rows, switch between them with tabs, or overlay compact controls on a main card. |
 
@@ -23,7 +23,7 @@ See [[Screenshots]] for Area Card, Status Card, Status Badge, Action Card, and D
 
 | Badge | Type | Best for |
 | --- | --- | --- |
-| Status Badge | `custom:orbit-status-badge` | Entity-compatible badges, threshold-aware area/domain counts, live template values, and compact Deck Card overlays. |
+| Status Badge | `custom:orbit-status-badge` | Entity-compatible badges, threshold-aware and unavailable area/domain counts, live template values, and compact Deck Card overlays. |
 
 ## Start Here
 

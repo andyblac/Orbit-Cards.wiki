@@ -106,7 +106,7 @@ name: Lights on
 color_on: amber
 ```
 
-The card defaults to **Current activity** (24-hour logbook with Current/All scope), while the icon defaults to the **Current state** details/control dialog.
+The card defaults to **Current activity** (a logbook initially showing 24 hours, with date/time browsing and Current/All scope), while the icon defaults to the **Current state** details/control dialog.
 
 ## Status Card: High Power Sensors
 
@@ -126,6 +126,22 @@ color_on: red
 ```
 
 Power values are normalized to watts before comparison, so sensors reported in `kW` can be counted against the same threshold.
+
+## Status Card: Unavailable Entities
+
+```yaml
+type: custom:orbit-status-card
+mode: standard
+state_source: area_count
+area:
+  - kitchen
+  - dining_room
+domain: unavailable
+name: Unavailable
+color_on: red
+```
+
+Unavailable counts need no device class or threshold. In Current state, multiple unavailable entities belonging to the same Home Assistant device are grouped into a single device row.
 
 ## Status Card: Mixed Icon Group
 

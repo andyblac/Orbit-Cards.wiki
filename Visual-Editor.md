@@ -116,12 +116,24 @@ Examples:
 
 `All` always means unrestricted.
 
+## Area Card Editor
+
+The Area Card editor keeps card content and interactions in separate collapsible sections, with a live preview alongside the controls.
+
+| Card settings | Interactions |
+| --- | --- |
+| <img src="images/area-card-editor-card-dark.png" alt="Orbit Area Card visual editor showing the Card section and live preview" width="360"> | <img src="images/area-card-editor-interactions-dark.png" alt="Orbit Area Card visual editor showing the expanded Interactions section and live preview" width="360"> |
+
 ## Deck Card Editor
 
 Deck Card has two editor tabs:
 
 - `Setup` controls the Wrap, Tabs, or Overlay layout and its layout-wide options. Tabs settings include width mode, font size, colours, and optional dividers.
 - `Card` controls the selected deck item, including tab icon, tab name, default tab, child card or badge, item style, and interactions.
+
+| Setup tab | Card tab |
+| --- | --- |
+| <img src="images/deck-card-editor-setup-dark.png" alt="Orbit Deck Card visual editor showing the Setup tab and live preview" width="360"> | <img src="images/deck-card-editor-card-dark.png" alt="Orbit Deck Card visual editor showing the Card tab and native child-card editor" width="360"> |
 
 The deck item toolbar can add, duplicate, delete, and reorder items. The live preview uses a thin outline for the selected item while editing; this marker is never written into or shown on the dashboard. In Wrap layout, a selected child that normally needs more width temporarily expands in the editor preview so its contents remain usable.
 
@@ -136,13 +148,14 @@ Status Badge has Header and Badge modes.
 - Header mode offers Entity, Area Count, and Template state types, plus displayed-element and native state-content controls.
 - Badge mode offers Always, State, and Template visibility choices for a compact icon-only overlay badge, with an Entity picker available in every visibility mode.
 - Template visibility has separate Active and Inactive templates; the badge is hidden when neither is truthy.
-- Area Count supports one or multiple areas. Multiple selections are stored as an `area` list.
+- Area Count supports one area, Multiple areas, or All areas. Multiple and All selections are stored as an `area` list; All expands to the current Home Assistant area ids.
 - Area Count's Hide control excludes Home Assistant-hidden entities and entities with selected labels.
 - Area Count supports selecting multiple device classes when the selected domain exposes them, including the Sensor domain.
+- The Unavailable domain counts unavailable entities without device-class or threshold controls.
 - Numeric sensor device classes expose per-class Above/Below thresholds; signal strength uses Stronger/Weaker labels.
 - Battery device class exposes a percentage threshold and an optional Low sensors exclusion for binary low-battery fallbacks.
 - Area Count defaults to the Current state tap action, which opens the active-entity details/control dialog.
-- Current activity can be selected for tap, hold, or double tap and opens a 24-hour logbook; Area Count adds a Current/All scope selector.
+- Current activity can be selected for tap, hold, or double tap and initially opens a 24-hour logbook; a date/time range picker browses other periods and Area Count adds a Current/All scope selector.
 - Status Badge uses the same shared Interactions editor as the cards.
 - Template fields use Home Assistant's native template selector and show rendering errors in the editor.
 - Content controls include native state colours, custom active/inactive colours and icons, and the composed Name picker.
@@ -152,12 +165,14 @@ Status Badge has Header and Badge modes.
 Standard and Icon only modes share the Status Badge state-source controls:
 
 - Entity, Area Count, and Template state types
-- Single or multiple Area selection
+- Single, Multiple, or All Area selection
 - Domain, device-class, numeric-sensor threshold, battery threshold, and Hide filters for Area Count
 - Active and Inactive templates for Template state
 - State and Label templates for Template state
 - Native template rendering errors below affected fields
 - Current activity as the default Area Count card action and Current state as its default icon action
 - Custom and Template modes for colours and icons
+
+Current activity updates its entity membership while open. Current state uses contextual threshold titles, displays associated live power where available, groups unavailable entities by device, and uses a narrow layout on mobile.
 
 Each grouped Icon only item stores an explicit `state_source` and its own source configuration, allowing Entity, Area Count, and Template items in the same group. Standard Status Cards also save their selected `state_source` explicitly. The selected item is outlined only in the editor preview. The editor uses Home Assistant's native labels and translations where matching frontend strings are available.

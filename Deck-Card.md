@@ -8,6 +8,8 @@ It can wrap cards into rows, show them as tabs, or place compact child cards ove
 type: custom:orbit-deck-card
 ```
 
+Before any child cards are added, Deck Card shows a compact illustrated placeholder for its Wrap, Tabs, and Overlay layouts instead of an empty card surface.
+
 Deck Card was added in Orbit Cards v0.14.0.
 
 ## Layouts
@@ -133,6 +135,8 @@ If more than one deck item is marked as default, the first default item wins.
 ## Overlay Layout
 
 Overlay layout uses the first deck item as the main card. Each remaining card or badge is positioned over it using precise pixel coordinates.
+
+<p><img src="images/deck-card-overlay-dark.png" alt="Orbit Deck Card overlay layout with a button and entity badge positioned over an Entities card" width="327"></p>
 
 ```yaml
 type: custom:orbit-deck-card
@@ -498,5 +502,6 @@ The Deck Card editor includes:
 - Native card and badge pickers and child editors where Home Assistant exposes them.
 - The selected child's registered card/badge name in the Card tab heading.
 - A transparent-background switch in supported layouts.
+- An illustrated empty preview until the first child card or badge is added.
 
 The live preview follows and outlines the selected deck item while editing; the thin selection marker is editor-only and never appears on the dashboard. In Wrap layout, a selected child that normally needs more width temporarily expands in the editor preview so its editor and content are not squeezed into the deck column. The Cards/Badges type tabs are shown while choosing a child and hidden after a type has been selected.

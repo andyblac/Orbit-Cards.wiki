@@ -59,6 +59,8 @@ Entity badges open `more-info` on tap by default. The editor's **Displayed eleme
 
 Area Count counts active entities of a selected domain in one or more areas:
 
+Area Count is new in the Orbit Cards 1.2 development line and was not available in version 1.1.
+
 ```yaml
 type: custom:orbit-status-badge
 state_source: area_count
@@ -68,7 +70,7 @@ domain: light
 
 `state_source: area_count` is required for Area Count badges.
 
-Select **Multiple** in the visual editor to combine areas. A single area is stored as a string; multiple areas are stored as a list:
+Select **Multiple** in the visual editor to combine areas, or **All** to select every current Home Assistant area. A single area is stored as a string; multiple areas and All are stored as an `area` list:
 
 ```yaml
 area:
@@ -77,7 +79,17 @@ area:
 domain: light
 ```
 
-Supported domains include lights, switches, fans, covers, locks, media players, climate entities, binary sensors, and sensors.
+Supported domains include Unavailable, lights, switches, fans, covers, locks, media players, climate entities, binary sensors, and sensors.
+
+The **Unavailable** domain counts entities whose Home Assistant state is `unavailable`. It does not use a device-class or threshold filter:
+
+```yaml
+state_source: area_count
+area:
+  - kitchen
+  - dining_room
+domain: unavailable
+```
 
 Switches, binary sensors, and sensors require at least one device-class selection so semantically different entities are not counted together. Select multiple device classes in the editor to combine related types in one count:
 
@@ -178,19 +190,23 @@ Area Count badges use the **Current state** tap action by default. It opens a di
 | --- | --- |
 | <img src="images/status-badge-active-entities-light.png" alt="Orbit Status Badge Active entities dialog using the light theme" width="360"> | <img src="images/status-badge-active-entities-dark.png" alt="Orbit Status Badge Active entities dialog using the dark theme" width="360"> |
 
-The screenshots show the earlier dialog layout and **Active entities** title. Current development builds add the area line and group turn-off confirmation, and use the localized **Currently {state}** title described below.
+The screenshots show the earlier dialog layout and **Active entities** title. Current development builds use the localized contextual titles and richer rows described below.
 
 The dialog:
 
 - uses a localized **Currently {state}** title based on the active state, or **Current state** when there are no active entities;
+- describes a single numeric or battery threshold in the title, such as **Currently below 20%** or **Currently above 1 kW**;
 - sorts active entities by their localized display name;
 - shows each entity's area, current state, and how long it has been active;
+- shows live power beside a controllable entity when Orbit can associate it with a power sensor;
 - opens `more-info` when an entity's details are selected;
 - offers individual off, close, or lock controls when supported;
 - offers a group control when at least two entities share the same supported service;
 - asks for confirmation before a group `turn_off` action.
 
 The supported direct controls are lights, switches, fans, media players, and climate entities (`turn_off`), covers (`close_cover`), and locks (`lock`).
+
+For the Unavailable domain, entities belonging to the same Home Assistant device are grouped into one row with an entity count. Selecting that row opens the device page. Unavailable entities without a device remain individual rows.
 
 To replace the default dialog action, configure a normal `tap_action`.
 
@@ -310,14 +326,14 @@ double_tap_action:
   action: none
 ```
 
-**Current activity** is also available for any interaction:
+**Current activity** is a new 1.2 interaction and is available for any interaction:
 
 ```yaml
 hold_action:
   action: current-activity
 ```
 
-It opens Home Assistant's logbook for the previous 24 hours. For Area Count, a **Current/All** selector switches between active matching entities and all entities matched by the configured area, domain, device classes, thresholds, and hide filters. **Current state** remains the default Area Count tap action and provides the details/control dialog.
+It opens an **Activity · {domain or device class}** dialog using Home Assistant's logbook, with the previous 24 hours selected initially. The date/time range picker can browse another period, and the dialog continues updating while it is open. For Area Count, a **Current/All** selector switches between active matching entities and all entities matched by the configured areas and filters. **Current state** is also new in 1.2; it remains the default Area Count tap action and provides the details/control dialog. Both dialogs adapt their layout for narrow mobile screens.
 
 ## Options
 
@@ -326,7 +342,7 @@ It opens Home Assistant's logbook for the previous 24 hours. For Area Count, a *
 | `display_style` | Omit for Header mode; use `badge` for compact icon-only mode. |
 | `state_source` | `entity`, `area_count`, or `template`. Entity is the default. |
 | `entity` | Header Entity state, or Badge mode icon/colour/name/action context and State visibility source. |
-| `area`, `domain`, `device_class` | Area Count filters. `area` accepts a string or list. One or more device classes are required for switches, binary sensors, and sensors; use a string or list. |
+| `area`, `domain`, `device_class` | Area Count filters. `area` accepts a string or list; the editor's All choice stores every current area id. `domain` includes `unavailable`. One or more device classes are required for switches, binary sensors, and sensors, but are not used by the Unavailable domain. |
 | `threshold` | Battery percentage threshold from `0` to `100`. Defaults to `20`. |
 | `thresholds` | Numeric sensor rules keyed by device class, each containing `value` and `direction: above` or `below`. |
 | `hide` | Area Count exclusions. Supports `hidden`, battery fallback `low`, and `{ label: label_id }` entries. Hidden entities are excluded by default. |

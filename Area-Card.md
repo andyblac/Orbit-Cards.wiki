@@ -149,7 +149,7 @@ state_template: >-
   {{ states('sensor.living_room_power') | float(0) > 50 }}
 ```
 
-If the main entity, a side button entity, or a curved button entity is `unavailable`, its normal icon remains visible with a small exclamation badge.
+If the main entity, a side button entity, or a curved button entity is `unavailable` or cannot be found, its normal icon remains visible with a small exclamation badge. The tooltip distinguishes **Unavailable** from **Entity not found**. Missing status-row entities use an error-coloured alert icon.
 
 ## Main Icon Source
 

@@ -358,6 +358,6 @@ state_template: state_attr('fan.wetroom_extractor_fan', 'percentage') | int > 50
 
 Existing templates that already contain Jinja delimiters are left unchanged.
 
-## Unavailable Entity Indicators
+## Unavailable And Missing Entity Indicators
 
-Area, Status, and Action Cards show a small exclamation badge on entity controls whose Home Assistant state is `unavailable`. This applies to main controls and the applicable side, curved, grouped, and person-status controls, making unavailable entities visible without replacing their normal icon.
+Area, Status, and Action Cards show a small exclamation badge when a configured entity is `unavailable` or is not present in Home Assistant. This applies to main controls and the applicable side, curved, grouped, and person-status controls without replacing their normal icon. The tooltip reports **Unavailable** or **Entity not found**; missing Area Card status-row entities use an error-coloured alert icon.

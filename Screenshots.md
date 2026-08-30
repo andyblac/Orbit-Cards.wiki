@@ -51,13 +51,13 @@ These examples show Orbit Status Badges using Home Assistant's `Badge` type.
 
 These Heading cards show several Orbit Status Badges together, including an active Area Count.
 
-### Active Entities Dialog
+### Current State Dialog
 
 | Light theme | Dark theme |
 | --- | --- |
 | <img src="images/status-badge-active-entities-light.png" alt="Orbit Status Badge Active entities dialog using the light theme" width="360"> | <img src="images/status-badge-active-entities-dark.png" alt="Orbit Status Badge Active entities dialog using the dark theme" width="360"> |
 
-Tapping an Area Count opens the Current state dialog. Current development builds show each active entity's area, state, and duration, plus supported individual and group controls, and request confirmation before a group turn-off. These captures retain the earlier **Active entities** title and do not yet show the added area line; current builds use a localized **Currently {state}** title.
+Tapping an Area Count opens the Current state dialog. Current development builds show each active entity's area, friendly state, duration, and associated live power where available, plus supported individual and group controls. Threshold configurations use a contextual title, unavailable entities can be grouped by device, and group turn-off requires confirmation. These captures retain the earlier **Active entities** title and do not show the newer row details.
 
 ## Deck Card
 
@@ -93,6 +93,26 @@ Tapping an Area Count opens the Current state dialog. Current development builds
     <td valign="top"><img src="images/deck-card-tabs-climate-dark.png" alt="Orbit Deck Card Climate tab in dark theme" width="170"></td>
   </tr>
 </table>
+
+### Overlay Layout
+
+<p><img src="images/deck-card-overlay-dark.png" alt="Orbit Deck Card overlay layout with a button and entity badge positioned over an Entities card" width="327"></p>
+
+The overlay layout positions child cards and badges over a main card using pixel coordinates, with optional sizing, cropping, and transparent backgrounds.
+
+## Visual Editors
+
+### Deck Card
+
+| Setup tab | Card tab |
+| --- | --- |
+| <img src="images/deck-card-editor-setup-dark.png" alt="Orbit Deck Card visual editor showing the Setup tab and live preview" width="360"> | <img src="images/deck-card-editor-card-dark.png" alt="Orbit Deck Card visual editor showing the Card tab and native child-card editor" width="360"> |
+
+### Area Card
+
+| Card settings | Interactions |
+| --- | --- |
+| <img src="images/area-card-editor-card-dark.png" alt="Orbit Area Card visual editor showing the Card section and live preview" width="360"> | <img src="images/area-card-editor-interactions-dark.png" alt="Orbit Area Card visual editor showing the expanded Interactions section and live preview" width="360"> |
 
 ## Colour And Theme Picker
 
@@ -150,12 +170,3 @@ Tapping an Area Count opens the Current state dialog. Current development builds
     <td valign="top"><img src="images/icon-picker-files-dark.png" alt="Files icon picker list in dark theme" width="260"></td>
   </tr>
 </table>
-
-## Suggested Future Screenshots
-
-Useful extra captures for the wiki:
-
-- Deck Card visual editor, Setup tab.
-- Deck Card visual editor, Card tab.
-- Area Card visual editor, Card tab.
-- Area Card visual editor, Interactions section.
