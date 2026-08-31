@@ -254,6 +254,10 @@ status3_template: >-
 
 Use the same settings for `status1` or `status2`. Templates use the shared live Home Assistant template handler and do not require a status entity. The template controls the full text, including units and precision. Switching modes preserves the saved entity and template; only the selected source supplies the status text. If an entity is retained, it remains available to the Entity prefix-icon option and as `entity` in the template.
 
+Each slot is independent, so Entity and Template sources can be mixed in one row. Set `statusN_source: template` explicitly to use `statusN_template`; omitting the source keeps Entity mode, even if a template is saved. No migration is needed for existing entity-backed status slots.
+
+Display precision (`statusN_decimal_places`) applies only to Entity mode and is hidden in the editor in Template mode. Use Jinja formatting for template precision. A slot with no configured template is omitted; while a configured template is waiting for a result or has a rendering error, its text is `—`. Rendered `0` and `false` are displayed as text rather than hiding the slot.
+
 Optional status settings:
 
 ```yaml

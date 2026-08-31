@@ -120,6 +120,13 @@ Examples:
 
 The Area Card editor keeps card content and interactions in separate collapsible sections, with a live preview alongside the controls.
 
+In **Status**, select one of the three slots, then use its **State: Entity / Template** toggle:
+
+- **Entity** shows an entity picker and Display precision.
+- **Template** shows a native Home Assistant Jinja editor. The result supplies the complete status text, including units and precision; no entity is required.
+
+Each slot has its own source and prefix-icon settings. Switching sources preserves the saved entity and template, and templates update live when referenced entities change. See the Status Row section in [[Area Card]] for the YAML settings and [[Examples]] for a mixed-source configuration.
+
 | Card settings | Interactions |
 | --- | --- |
 | <img src="images/area-card-editor-card-dark.png" alt="Orbit Area Card visual editor showing the Card section and live preview" width="360"> | <img src="images/area-card-editor-interactions-dark.png" alt="Orbit Area Card visual editor showing the expanded Interactions section and live preview" width="360"> |
@@ -135,7 +142,7 @@ Deck Card has two editor tabs:
 | --- | --- |
 | <img src="images/deck-card-editor-setup-dark.png" alt="Orbit Deck Card visual editor showing the Setup tab and live preview" width="360"> | <img src="images/deck-card-editor-card-dark.png" alt="Orbit Deck Card visual editor showing the Card tab and native child-card editor" width="360"> |
 
-The deck item toolbar can add, duplicate, delete, and reorder items. The live preview uses a thin outline for the selected item while editing; this marker is never written into or shown on the dashboard. In Wrap layout, a selected child that normally needs more width temporarily expands in the editor preview so its contents remain usable.
+The deck item toolbar can add, duplicate, delete, and reorder items. Selecting an item also selects its tab in the Tabs preview, without changing the configured default tab. The live preview uses a thin outline for the selected item while editing; this marker is never written into or shown on the dashboard. In Wrap layout, a selected child that normally needs more width temporarily expands in the editor preview so its contents remain usable.
 
 The child picker has **Badges** and **Cards** tabs and uses Home Assistant's native pickers. These type tabs disappear after a child type is selected. When a child exposes a Home Assistant visual editor, Deck Card shows it inside the Card section. If the child does not expose one, Home Assistant shows the YAML editor for that child.
 

@@ -24,6 +24,34 @@ curve_button1: scene.movie_time
 curve_button2: script.good_night
 ```
 
+## Area Card: Mixed Entity And Template Status
+
+Each of the three status slots can use its own source. Here the first shows an entity state, the second formats a humidity reading, and the third combines two power readings:
+
+```yaml
+type: custom:orbit-area-card
+area: lounge
+area_name: Lounge
+main_entity: light.lounge_lights
+status1: sensor.lounge_temperature
+status1_icon_source: entity
+status1_decimal_places: 1
+status2_source: template
+status2_template: >-
+  {{ states('sensor.lounge_humidity') | float(0) | round(0) }}%
+status2_icon_source: custom
+status2_icon: mdi:water-percent
+status3_source: template
+status3_template: >-
+  {{ (states('sensor.lounge_lamps_power') | float(0)
+      + states('sensor.lounge_tv_power') | float(0)) | round(1) }} W
+status3_icon_source: custom
+status3_icon: mdi:flash
+status_separator: "|"
+```
+
+The power example assumes both readings are in watts. Templates supply their own units and formatting; `statusN_decimal_places` only affects Entity sources. See the Status Row section in [[Area Card]] for source selection and fallback behaviour.
+
 ## Area Card: Light Colour Accent
 
 ```yaml

@@ -342,6 +342,8 @@ tap_action:
 
 Orbit components that support templates use Home Assistant's native Jinja renderer. Referenced entity changes update the rendered result automatically.
 
+Area Card's three status-row slots also support independent Entity or Template sources. For template text, set `statusN_source: template` and `statusN_template` (where `N` is 1, 2, or 3). These display templates are separate from the main entity's `state_template`, which controls active/inactive detection, and from prefix-icon templates. See the Status Row section in [[Area Card]] for details.
+
 Use Jinja delimiters in new YAML:
 
 ```yaml
