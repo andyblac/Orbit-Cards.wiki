@@ -235,7 +235,7 @@ If main entity tap is explicitly `none`, it can fall back to the card tap action
 
 ## Status Row
 
-Area Card supports three status entities:
+Area Card supports three status slots. Each has an **Entity / Template** toggle in the Status editor; existing configurations default to Entity:
 
 ```yaml
 status1: sensor.living_room_temperature
@@ -243,6 +243,16 @@ status2: sensor.living_room_humidity
 status3: binary_sensor.living_room_motion
 status_separator: "|"
 ```
+
+For a template-backed slot, set the corresponding source and template:
+
+```yaml
+status3_source: template
+status3_template: >-
+  {{ states('sensor.living_room_temperature') }}°C
+```
+
+Use the same settings for `status1` or `status2`. Templates use the shared live Home Assistant template handler and do not require a status entity. The template controls the full text, including units and precision. Switching modes preserves the saved entity and template; only the selected source supplies the status text. If an entity is retained, it remains available to the Entity prefix-icon option and as `entity` in the template.
 
 Optional status settings:
 
