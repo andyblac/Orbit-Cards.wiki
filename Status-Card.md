@@ -98,6 +98,8 @@ See [[Status Badge#Sensor Thresholds]], [[Status Badge#Battery Thresholds]], and
 
 Area Count uses the selected domain as its default icon source. When no name is configured, Status Card uses the selected device-class name, or the domain name when no device class is required.
 
+The Domain selector also offers **Multiple**. Select it to show domain checkboxes, then combine domains and their device classes in one count. For example, select **Binary sensors** and **Covers**, followed by the **Door** and **Garage** device classes, to include contact-sensor doors and a garage roller-door cover without including window shades.
+
 The card defaults to **Current activity**, while the icon defaults to **Current state**. Current activity initially shows a 24-hour Home Assistant logbook, supports another date/time range, and can switch between currently active matches and all matching entities. Current state shows active entity areas, friendly states, durations, associated live power where available, supported individual/group controls, and confirmation before a group turn-off.
 
 The Area selector also offers **All**, which stores every current area id in the `area` list. Selecting the **Unavailable** domain counts unavailable entities without requiring device classes or thresholds. Its Current state dialog groups multiple unavailable entities from the same device and links grouped rows to the Home Assistant device page.
@@ -320,7 +322,8 @@ Current state uses friendly Home Assistant state formatting, describes a single 
 | `state_source` | `entity`, `area_count`, or `template`. Entity is the default. Standard and Icon only modes only. |
 | `entity` | Entity state source entity. Person mode uses it as the person entity. Template state can optionally use it for native icon, name fallback, and action context. |
 | `area` | Area Count area id or list of area ids. |
-| `domain` | Area Count entity domain, including `unavailable`. |
+| `domain` | Primary Area Count entity domain, including `unavailable`. |
+| `domains` | Optional list of Area Count domains selected using **Multiple**. |
 | `device_class` | Area Count device-class filter. Required for switch, binary-sensor, and sensor domains; accepts a string or list. Not used by the Unavailable domain. |
 | `threshold` | Area Count battery percentage threshold. Defaults to `20`. |
 | `thresholds` | Area Count numeric sensor rules keyed by device class. |
@@ -366,6 +369,7 @@ The Status Card editor provides:
 - Native mode and action selectors
 - Entity, Area Count, and Template state types in Standard and Icon only modes
 - Single, Multiple, or All area selection for Area Count
+- Single or Multiple domain selection for Area Count
 - Device-class, sensor-threshold, battery-threshold, and Hide filters
 - Active and inactive templates for Template state
 - State and Label templates for Template state
