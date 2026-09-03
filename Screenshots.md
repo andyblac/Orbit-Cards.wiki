@@ -55,9 +55,9 @@ These Heading cards show several Orbit Status Badges together, including an acti
 
 | Light theme | Dark theme |
 | --- | --- |
-| <img src="images/status-badge-active-entities-light.png" alt="Orbit Status Badge Active entities dialog using the light theme" width="360"> | <img src="images/status-badge-active-entities-dark.png" alt="Orbit Status Badge Active entities dialog using the dark theme" width="360"> |
+| <img src="images/status-badge-active-entities-light.png" alt="Orbit Status Badge Current state dialog using the light theme" width="360"> | <img src="images/status-badge-active-entities-dark.png" alt="Orbit Status Badge Current state dialog using the dark theme" width="360"> |
 
-Tapping an Area Count opens the Current state dialog. Orbit Cards 1.2.0 shows each active entity's area, friendly state, duration, and associated live power where available, plus supported individual and header controls. Threshold configurations use a contextual title; the header shows active subtype totals; unavailable entities can be grouped by device; and group turn-off requires confirmation. These captures retain the earlier **Active entities** title and do not show the newer row details or header totals.
+Tapping an Area Count opens the Current state dialog. Orbit Cards 1.2.0 shows each active entity's area, friendly state, duration, and associated live power where available, plus supported individual and header controls. Threshold configurations use a contextual title; the header shows active subtype totals; unavailable entities can be grouped by device; and group turn-off requires confirmation.
 
 ## Deck Card
 

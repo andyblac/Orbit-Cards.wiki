@@ -188,9 +188,7 @@ Area Count badges use the **Current state** tap action by default. It opens a di
 
 | Light theme | Dark theme |
 | --- | --- |
-| <img src="images/status-badge-active-entities-light.png" alt="Orbit Status Badge Active entities dialog using the light theme" width="360"> | <img src="images/status-badge-active-entities-dark.png" alt="Orbit Status Badge Active entities dialog using the dark theme" width="360"> |
-
-The screenshots show the earlier dialog layout and **Active entities** title. Orbit Cards 1.2.0 uses the localized contextual titles and richer rows described below.
+| <img src="images/status-badge-active-entities-light.png" alt="Orbit Status Badge Current state dialog using the light theme" width="360"> | <img src="images/status-badge-active-entities-dark.png" alt="Orbit Status Badge Current state dialog using the dark theme" width="360"> |
 
 The dialog:
 
