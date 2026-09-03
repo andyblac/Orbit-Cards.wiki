@@ -180,6 +180,6 @@ Standard and Icon only modes share the Status Badge state-source controls:
 - Current activity as the default Area Count card action and Current state as its default icon action
 - Custom and Template modes for colours and icons
 
-Current activity updates its entity membership while open. Current state uses contextual threshold titles, displays associated live power where available, groups unavailable entities by device, and uses a narrow layout on mobile.
+Current activity updates its entity membership while open. Current state uses contextual threshold titles, displays associated live power where available, and shows active subtype icons and totals in its header. Grouped unavailable devices contribute their full entity count to those totals. The dialog expands for longer titles and multi-subtype summaries on desktop and uses a narrow layout on mobile.
 
 Each grouped Icon only item stores an explicit `state_source` and its own source configuration, allowing Entity, Area Count, and Template items in the same group. Standard Status Cards also save their selected `state_source` explicitly. The selected item is outlined only in the editor preview. The editor uses Home Assistant's native labels and translations where matching frontend strings are available.

@@ -63,7 +63,7 @@ Colour priority is:
 
 Area Count shows how many active entities from a selected domain are in one or more areas:
 
-Area Count is new in the Orbit Cards 1.2 development line and was not available in version 1.1.
+Area Count was introduced in Orbit Cards 1.2.0 and was not available in version 1.1.
 
 ```yaml
 type: custom:orbit-status-card
@@ -100,7 +100,7 @@ Area Count uses the selected domain as its default icon source. When no name is 
 
 The Domain selector also offers **Multiple**. Select it to show domain checkboxes, then combine domains and their device classes in one count. For example, select **Binary sensors** and **Covers**, followed by the **Door** and **Garage** device classes, to include contact-sensor doors and a garage roller-door cover without including window shades.
 
-The card defaults to **Current activity**, while the icon defaults to **Current state**. Current activity initially shows a 24-hour Home Assistant logbook, supports another date/time range, and can switch between currently active matches and all matching entities. Current state shows active entity areas, friendly states, durations, associated live power where available, supported individual/group controls, and confirmation before a group turn-off.
+The card defaults to **Current activity**, while the icon defaults to **Current state**. Current activity initially shows a 24-hour Home Assistant logbook, supports another date/time range, and can switch between currently active matches and all matching entities. Current state shows active entity areas, friendly states, durations, associated live power where available, supported individual/group controls, and confirmation before a group turn-off. Its header shows totals for the active entity subtypes; multi-domain counts use separate subtype icons and totals.
 
 The Area selector also offers **All**, which stores every current area id in the `area` list. Selecting the **Unavailable** domain counts unavailable entities without requiring device classes or thresholds. Its Current state dialog groups multiple unavailable entities from the same device and links grouped rows to the Home Assistant device page.
 
@@ -312,7 +312,7 @@ entity_tap_action:
 
 Current activity initially shows the previous 24 hours in Home Assistant's logbook. Its date/time range picker can browse another period, and its **Current/All** scope selector switches between active matching entities and every entity matched by the Area Count filters. Entity membership and activity remain live while the dialog is open.
 
-Current state uses friendly Home Assistant state formatting, describes a single numeric or battery threshold in its title, and shows associated live power for controllable entities when a matching power sensor can be resolved. Both status dialogs adapt to narrow mobile screens.
+Current state uses friendly Home Assistant state formatting, describes a single numeric or battery threshold in its title, and shows associated live power for controllable entities when a matching power sensor can be resolved. The header reports the active subtype totals, using separate icons and counts when several domains or device classes are present. Grouped unavailable-device rows contribute their complete entity total rather than counting as one row. The dialog expands for longer titles and multiple subtype totals, up to its desktop maximum, while both status dialogs adapt to narrow mobile screens.
 
 ## Options
 

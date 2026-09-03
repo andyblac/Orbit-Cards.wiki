@@ -59,7 +59,7 @@ Entity badges open `more-info` on tap by default. The editor's **Displayed eleme
 
 Area Count counts active entities of a selected domain in one or more areas:
 
-Area Count is new in the Orbit Cards 1.2 development line and was not available in version 1.1.
+Area Count was introduced in Orbit Cards 1.2.0 and was not available in version 1.1.
 
 ```yaml
 type: custom:orbit-status-badge
@@ -190,7 +190,7 @@ Area Count badges use the **Current state** tap action by default. It opens a di
 | --- | --- |
 | <img src="images/status-badge-active-entities-light.png" alt="Orbit Status Badge Active entities dialog using the light theme" width="360"> | <img src="images/status-badge-active-entities-dark.png" alt="Orbit Status Badge Active entities dialog using the dark theme" width="360"> |
 
-The screenshots show the earlier dialog layout and **Active entities** title. Current development builds use the localized contextual titles and richer rows described below.
+The screenshots show the earlier dialog layout and **Active entities** title. Orbit Cards 1.2.0 uses the localized contextual titles and richer rows described below.
 
 The dialog:
 
@@ -201,12 +201,15 @@ The dialog:
 - shows live power beside a controllable entity when Orbit can associate it with a power sensor;
 - opens `more-info` when an entity's details are selected;
 - offers individual off, close, or lock controls when supported;
-- offers a group control when at least two entities share the same supported service;
+- shows active subtype totals in the header, with separate icons and counts when multiple domains or device classes are present;
+- offers a header control when all controllable entries use the same supported domain and service;
 - asks for confirmation before a group `turn_off` action.
 
 The supported direct controls are lights, switches, fans, media players, and climate entities (`turn_off`), covers (`close_cover`), and locks (`lock`).
 
-For the Unavailable domain, entities belonging to the same Home Assistant device are grouped into one row with an entity count. Selecting that row opens the device page. Unavailable entities without a device remain individual rows.
+For the Unavailable domain, entities belonging to the same Home Assistant device are grouped into one row with an entity count. The header total includes every entity represented by these grouped rows rather than counting each device row as one. Selecting a grouped row opens the device page. Unavailable entities without a device remain individual rows.
+
+The dialog width accounts for longer contextual titles and multiple subtype totals, up to its desktop maximum, while retaining its narrow mobile layout.
 
 To replace the default dialog action, configure a normal `tap_action`.
 

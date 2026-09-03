@@ -219,13 +219,13 @@ Grouped Icon only Status Cards store an explicit `state_source`, Area Count filt
 
 ## New Status Features In 1.2
 
-Area Count, **Current activity**, and **Current state** are new in the Orbit Cards 1.2 development line. They were not available in version 1.1.
+Area Count, **Current activity**, and **Current state** were introduced in Orbit Cards 1.2.0. They were not available in version 1.1.
 
 Area Count adds area/domain status aggregation to Status Card and Status Badge. It supports one, multiple, or all current Home Assistant areas, device-class filters, numeric and battery thresholds, Hide filters, and an Unavailable domain.
 
 **Current activity** opens Home Assistant's logbook with the previous 24 hours selected initially. A date/time range picker can browse another period. Area Count also provides a **Current/All** selector, and entity membership continues updating while the dialog is open.
 
-**Current state** opens the new Area Count details and control dialog. It provides contextual state or threshold titles, area and duration information, associated live power where available, supported individual and group controls, grouped unavailable devices, and confirmation before turning off multiple entities.
+**Current state** opens the new Area Count details and control dialog. It provides contextual state or threshold titles, area and duration information, associated live power where available, supported individual and header controls, subtype icons and totals, grouped unavailable devices, and confirmation before turning off multiple entities. Grouped unavailable-device rows contribute their full entity count to the header total, and the dialog width adapts to longer titles and multi-subtype summaries.
 
 ## Native Template Migration
 
